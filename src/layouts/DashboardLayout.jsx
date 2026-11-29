@@ -49,7 +49,7 @@ export default function DashboardLayout() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <div className="bg-white rounded-sm p-6 w-full">
+          <div className="bg-white rounded-sm p-6 w-full mt-3">
             <Outlet />
           </div>
         </div>
