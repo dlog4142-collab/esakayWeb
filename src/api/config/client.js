@@ -11,7 +11,6 @@ const apiClient = axios.create({
   },
 });
 
-// Request Interceptor: Attach Token
 apiClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("auth_token");
@@ -23,7 +22,6 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error),
 );
 
-// Response Interceptor: Global Error Handling & Token Expiry
 apiClient.interceptors.response.use(
   (response) => response.data,
   (error) => {

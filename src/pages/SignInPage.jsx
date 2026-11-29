@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -14,23 +15,29 @@ import { authApi } from "../api/authApi";
 
 export default function SignInPage() {
   const navigate = useNavigate();
-  // const email = "hello@example.com";
-  const emailVal = "admin@gmail.com";
-  const passwordVal = "admin";
+
+  const [emailVal, setEmailVal] = useState("admin@example.com");
+  const [passwordVal, setPasswordVal] = useState("admin");
 
   const handleLogin = async (event) => {
     event.preventDefault();
 
-    /**   const res = await authApi.login({
-      email: emailVal,
-      password: passwordVal,
-    }); **/
-    //localStorage.setItem("auth_token", res.token);
+    try {
+      await authApi.login({
+        email: emailVal,
+        password: passwordVal,
+      });
 
-    navigate("/dashboard");
+      navigate("/dashboard");
+    } catch (error) {
+      console.error("Response:", error.response?.data);
+    }
+
+    console.groupEnd();
   };
 
-  const handleSignUp = async () => {
+  const handleSignUp = async (e) => {
+    e.preventDefault();
     navigate("/signUp");
   };
 
@@ -43,6 +50,7 @@ export default function SignInPage() {
             Enter your email below to login to your account
           </CardDescription>
         </CardHeader>
+
         <CardContent>
           <form onSubmit={handleLogin}>
             <div className="flex flex-col gap-6">
@@ -50,43 +58,41 @@ export default function SignInPage() {
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
-                  type="text"
-                  //type="email"
+                  type="email"
                   value={emailVal}
+                  onChange={(e) => setEmailVal(e.target.value)}
                   placeholder="m@example.com"
                   required
                 />
               </div>
+
               <div className="grid gap-2">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-                  <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </a>
-                </div>
+                <Label htmlFor="password">Password</Label>
                 <Input
                   id="password"
                   type="password"
-                  required
                   value={passwordVal}
+                  onChange={(e) => setPasswordVal(e.target.value)}
+                  required
                 />
               </div>
+
               <Button type="submit" className="w-full">
                 Login
               </Button>
             </div>
           </form>
         </CardContent>
+
         <CardFooter className="flex justify-center">
           <p className="text-sm text-muted-foreground">
-            Don&apos;t have an account?{" "}
+            Don't have an account?{" "}
             <a
-              href="#"
+              href="/signUp"
               className="underline underline-offset-3"
-              onClick={() => handleSignUp()}
+              onClick={async (e) => {
+                await handleSignUp(e);
+              }}
             >
               Sign Up
             </a>

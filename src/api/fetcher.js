@@ -1,7 +1,7 @@
-import api from "./axios";
+import apiClient from "./config/client";
 
 const fetcher = async (url) => {
-  const response = await api.get(url);
+  const response = await apiClient.get(url);
   return response.data;
 };
 
