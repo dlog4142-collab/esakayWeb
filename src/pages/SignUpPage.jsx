@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
+
 import {
   Card,
   CardContent,
@@ -18,11 +19,11 @@ export default function SignUpPage() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    password: "",
-    c_password: "",
+    name: "admin",
+    email: "admin@example.com",
+    phone: "09123456789",
+    password: "123456",
+    c_password: "123456",
   });
 
   const handleChange = (e) => {
@@ -36,6 +37,8 @@ export default function SignUpPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    toast.success("User registered successfully!");
 
     console.log(formData);
   };
