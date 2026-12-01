@@ -3,14 +3,13 @@ import ProtectedRoute from "../components/ProtectedRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import SignInPage from "../pages/SignInPage";
 import SignUpPage from "../pages/SignUpPage";
-import ExplorePage from "../pages/sidebars/ExplorePage";
 import AnalyticsPage from "../pages/sidebars/AnalyticsPage";
-import UserProfilePage from "../pages/sidebars/user/UserProfilePage";
-import UserListsPage from "../pages/sidebars/user/UserListsPage";
+import UserListsPage from "../pages/sidebars/passengers/PassengersPage";
 import MapPage from "../pages/sidebars/MapPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import CustomerPage from "@/pages/sidebars/CustomerPage";
 import AuthenticationPage from "@/pages/sidebars/AuthenticationPage";
+import PassengerDetail from "@/pages/sidebars/passengers/PassengerDetail";
 
 const Routes = () => {
   return (
@@ -22,13 +21,15 @@ const Routes = () => {
         <Route element={<DashboardLayout />}>
           <Route path="dashboard">
             <Route index element={<AnalyticsPage />} />
-            <Route path="explore" element={<ExplorePage />} />
           </Route>
-          <Route path="customer" element={<CustomerPage />} />
-          <Route path="user">
-            <Route path="profile" element={<UserProfilePage />} />
-            <Route path="lists" element={<UserListsPage />} />
+          //drivers
+          <Route path="drivers" element={<CustomerPage />} />
+          //passengers
+          <Route path="passengers">
+            <Route index element={<UserListsPage />} />
+            <Route path="detail/:id" element={<PassengerDetail />} />
           </Route>
+          //map
           <Route path="map" element={<MapPage />} />
           //authentication
           <Route path="authentication" element={<AuthenticationPage />} />

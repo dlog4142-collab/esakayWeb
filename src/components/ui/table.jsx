@@ -80,7 +80,7 @@ function TableCell({ className, ...props }) {
     <td
       data-slot="table-cell"
       className={cn(
-        "px-2 py-0.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        "px-2  align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         className,
       )}
       {...props}

@@ -17,38 +17,59 @@ const pageTitles = {
   "/explore": "Explore",
   "/map": "Live Map",
   "/customer": "Customer",
-  "/user/lists": "User Lists",
-  "/user/profile": "User Profile",
+  "/passengers": "Passengers",
+  "/passengers/profile": "Passengers Profile",
+  "/passengers/detail/:id": "Passengers",
   "/authentication": "Authentication",
 };
 
 export default function DashboardLayout() {
   const { pathname } = useLocation();
-  const title = pageTitles[pathname] ?? "eSakay";
+
+  const isPassengerRoute = /^\/passengers\/detail\/[^/]+$/.test(pathname);
+
+  const title =
+    pageTitles[pathname] ??
+    (isPassengerRoute ? pageTitles["/passengers/passengers/:id"] : "eSakay");
 
   return (
     <SidebarProvider className="flex h-screen w-full overflow-hidden">
       <AppSidebar />
 
       <SidebarInset className="flex flex-col flex-1 min-h-screen bg-background w-full min-w-0">
-        {/* Enhanced Header */}
         <Header />
 
-        {/* Main Content Area */}
         <div className="flex-1 w-full overflow-y-auto px-20 py-5 bg-gray-50">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink render={<a href="/" />}>
-                  Dashboard
-                </BreadcrumbLink>
+                <BreadcrumbLink href="/dashboard">Dashboard</BreadcrumbLink>
               </BreadcrumbItem>
+
               <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{title}</BreadcrumbPage>
-              </BreadcrumbItem>
+
+              {isPassengerRoute ? (
+                <>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink href="/passengers/lists">
+                      User Lists
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+
+                  <BreadcrumbSeparator />
+
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{title}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </>
+              ) : (
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{title}</BreadcrumbPage>
+                </BreadcrumbItem>
+              )}
             </BreadcrumbList>
           </Breadcrumb>
+
           <div className="bg-white rounded-sm p-6 w-full mt-3">
             <Outlet />
           </div>

@@ -52,6 +52,11 @@ const navItems = [
     ],
   },
   {
+    title: "Dashboard (this is final, not finished)",
+    url: "/dashboard",
+    icon: UserListIcon,
+  },
+  {
     title: "Map",
     url: "/map",
     icon: UserGroup03Icon,
@@ -62,19 +67,14 @@ const navItems = [
     ],
   },
   {
-    title: "Customer (Not final)",
+    title: "Drivers",
     url: "/customer",
     icon: UserListIcon,
   },
   {
-    title: "User",
-    url: "/user",
+    title: "Passenger",
+    url: "/passengers",
     icon: UserGroup03Icon,
-    isActive: true,
-    items: [
-      { title: "Profile", url: "/user/profile" },
-      { title: "List", url: "/user/lists" },
-    ],
   },
   {
     title: "Authentication",
