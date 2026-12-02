@@ -5,9 +5,9 @@ import SignInPage from "../pages/SignInPage";
 import SignUpPage from "../pages/SignUpPage";
 import AnalyticsPage from "../pages/sidebars/AnalyticsPage";
 import UserListsPage from "../pages/sidebars/passengers/PassengersPage";
+import DriverPage from "../pages/sidebars/drivers/DriversPage";
 import MapPage from "../pages/sidebars/MapPage";
 import NotFoundPage from "../pages/NotFoundPage";
-import CustomerPage from "@/pages/sidebars/CustomerPage";
 //import AuthenticationPage from "@/pages/sidebars/AuthenticationPage";
 import PassengerDetail from "@/pages/sidebars/passengers/PassengerDetail";
 
@@ -23,7 +23,7 @@ const Routes = () => {
             <Route index element={<AnalyticsPage />} />
           </Route>
           //drivers
-          <Route path="drivers" element={<CustomerPage />} />
+          <Route path="drivers" element={<DriverPage />} />
           //passengers
           <Route path="passengers">
             <Route index element={<UserListsPage />} />

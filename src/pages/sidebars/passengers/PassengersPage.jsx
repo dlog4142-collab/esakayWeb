@@ -2,6 +2,7 @@ import { useState } from "react";
 import useSWR from "swr";
 import { useNavigate } from "react-router-dom";
 
+import { Badge } from "@/components/ui/badge";
 import { Eye, UserShield, UserRoundX, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,11 +32,11 @@ export default function PassengersPage() {
     mutate,
   } = useSWR("/passengers", passengerApi.getPassengers);
 
-  const allColumns = ["Name", "Email", "Phone", "Role", "Status"];
+  const allColumns = ["Name", "Email", "Phone", "Status"];
 
   // Search filtering
   const filteredData = passengers.filter((item) =>
-    [item.name, item.email, item.phone, item.role, item.status].some((value) =>
+    [item.name, item.email, item.phone, item.status].some((value) =>
       String(value ?? "")
         .toLowerCase()
         .includes(search.toLowerCase()),
@@ -81,6 +82,20 @@ export default function PassengersPage() {
     setSelectedPassenger(passenger);
     setViewOpen(true);
   };
+
+  function StatusBadge({ status }) {
+    const variants = {
+      active: "outline",
+      inactive: "secondary",
+      suspended: "destructive",
+    };
+
+    return (
+      <Badge variant={variants[status] || "secondary"} className="capitalize">
+        {status}
+      </Badge>
+    );
+  }
 
   // Loading State
   if (isLoading) {
@@ -148,9 +163,9 @@ export default function PassengersPage() {
 
                   <TableCell>{item.phone}</TableCell>
 
-                  <TableCell className="capitalize">{item.role}</TableCell>
-
-                  <TableCell className="capitalize">{item.status}</TableCell>
+                  <TableCell>
+                    <StatusBadge status={item.status} />
+                  </TableCell>
 
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
