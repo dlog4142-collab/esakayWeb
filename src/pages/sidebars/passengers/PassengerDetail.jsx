@@ -23,7 +23,9 @@ function PassengerProfile({ passenger }) {
       <div className="flex items-center justify-between mb-7">
         <div className="space-y-1 text-sm">
           <div className="flex items-center gap-2">
-            <h3 className="font-medium">Passenger Informations</h3>
+            <h3 className="text-lg font-medium tracking-tight">
+              Passenger Informations
+            </h3>
 
             <Button
               variant="ghost"
@@ -154,7 +156,9 @@ function PassengerBooking({ bookings = sampleBookings }) {
       <div className="flex items-center justify-between mb-5">
         <div className="space-y-1 text-sm">
           <div className="flex items-center gap-2">
-            <h3 className="font-medium">Bookings History</h3>
+            <h3 className="text-lg font-medium tracking-tight">
+              Bookings History
+            </h3>
           </div>
 
           <p className="text-xs text-muted-foreground">
