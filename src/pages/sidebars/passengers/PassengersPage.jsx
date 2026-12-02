@@ -2,7 +2,7 @@ import { useState } from "react";
 import useSWR from "swr";
 import { useNavigate } from "react-router-dom";
 
-import { Eye, Pencil, UserRoundX, Plus, Search } from "lucide-react";
+import { Eye, UserShield, UserRoundX, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -170,10 +170,10 @@ export default function PassengersPage() {
                         variant="ghost"
                         size="icon"
                         className="size-8"
-                        title="Edit passenger"
+                        title="Authentication"
                         onClick={() => handleEdit(item)}
                       >
-                        <Pencil className="size-4" />
+                        <UserShield className="size-4" />
                         <span className="sr-only">Edit</span>
                       </Button>
 

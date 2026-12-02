@@ -8,7 +8,7 @@ import UserListsPage from "../pages/sidebars/passengers/PassengersPage";
 import MapPage from "../pages/sidebars/MapPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import CustomerPage from "@/pages/sidebars/CustomerPage";
-import AuthenticationPage from "@/pages/sidebars/AuthenticationPage";
+//import AuthenticationPage from "@/pages/sidebars/AuthenticationPage";
 import PassengerDetail from "@/pages/sidebars/passengers/PassengerDetail";
 
 const Routes = () => {
@@ -31,8 +31,8 @@ const Routes = () => {
           </Route>
           //map
           <Route path="map" element={<MapPage />} />
-          //authentication
-          <Route path="authentication" element={<AuthenticationPage />} />
+          //authentication //
+          {/*<Route path="authentication" element={<AuthenticationPage />} /> */}
         </Route>
       </Route>
 

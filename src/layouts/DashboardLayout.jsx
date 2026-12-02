@@ -16,10 +16,10 @@ const pageTitles = {
   "/dashboard": "Analytics",
   "/explore": "Explore",
   "/map": "Live Map",
-  "/customer": "Customer",
+  "/drivers": "Drivers",
   "/passengers": "Passengers",
   "/passengers/profile": "Passengers Profile",
-  "/passengers/detail/:id": "Passengers",
+  "/passengers/detail/:id": "Passengers Informations",
   "/authentication": "Authentication",
 };
 
@@ -30,7 +30,7 @@ export default function DashboardLayout() {
 
   const title =
     pageTitles[pathname] ??
-    (isPassengerRoute ? pageTitles["/passengers/passengers/:id"] : "eSakay");
+    (isPassengerRoute ? pageTitles["/passengers/detail/:id"] : "eSakay");
 
   return (
     <SidebarProvider className="flex h-screen w-full overflow-hidden">
@@ -51,8 +51,8 @@ export default function DashboardLayout() {
               {isPassengerRoute ? (
                 <>
                   <BreadcrumbItem>
-                    <BreadcrumbLink href="/passengers/lists">
-                      User Lists
+                    <BreadcrumbLink href="/passengers">
+                      Passengers
                     </BreadcrumbLink>
                   </BreadcrumbItem>
 

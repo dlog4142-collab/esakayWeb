@@ -43,16 +43,6 @@ import { authApi } from "@/api/authApi";
 const navItems = [
   {
     title: "Dashboard",
-    url: "/playground",
-    icon: DashboardSquare01Icon,
-    isActive: true,
-    items: [
-      { title: "Analytics", url: "/dashboard/analytics" },
-      { title: "Invoices", url: "/dashboard/dashboard" },
-    ],
-  },
-  {
-    title: "Dashboard (this is final, not finished)",
     url: "/dashboard",
     icon: UserListIcon,
   },
@@ -68,7 +58,7 @@ const navItems = [
   },
   {
     title: "Drivers",
-    url: "/customer",
+    url: "/drivers",
     icon: UserListIcon,
   },
   {
@@ -76,11 +66,11 @@ const navItems = [
     url: "/passengers",
     icon: UserGroup03Icon,
   },
-  {
+  /*{
     title: "Authentication",
     url: "/authentication",
     icon: SecurityWarningIcon,
-  },
+  } */
 ];
 
 export function AppSidebar(props) {
