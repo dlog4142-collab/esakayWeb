@@ -95,7 +95,7 @@ export default function Header() {
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCard className="mr-2 h-4 w-4" />
-                <span>Billing</span>
+                <span>Billing (Example)</span>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
