@@ -1,14 +1,16 @@
 import apiClient from "./config/client";
+import useAuthStore from "./config/authStore";
 
 export const authApi = {
   login: async (credentials) => {
     const res = await apiClient.post("/auth/signIn", credentials);
 
-    localStorage.setItem("token", res.accessToken);
+    useAuthStore.getState().setAuth(res.user, res.accessToken);
 
     return res;
   },
+
   logout: async () => {
-    localStorage.removeItem("auth_token");
+    useAuthStore.getState().logout();
   },
 };
