@@ -10,6 +10,7 @@ import MapPage from "../pages/sidebars/MapPage";
 import NotFoundPage from "../pages/NotFoundPage";
 //import AuthenticationPage from "@/pages/sidebars/AuthenticationPage";
 import PassengerDetail from "@/pages/sidebars/passengers/PassengerDetail";
+import DriversDetailPage from "@/pages/sidebars/drivers/DriversDetailPage";
 
 const Routes = () => {
   return (
@@ -23,7 +24,10 @@ const Routes = () => {
             <Route index element={<AnalyticsPage />} />
           </Route>
           //drivers
-          <Route path="drivers" element={<DriverPage />} />
+          <Route path="drivers">
+            <Route index element={<DriverPage />} />
+            <Route path="detail/:id" element={<DriversDetailPage />} />
+          </Route>
           //passengers
           <Route path="passengers">
             <Route index element={<UserListsPage />} />

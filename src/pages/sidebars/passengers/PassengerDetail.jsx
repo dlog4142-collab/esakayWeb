@@ -19,30 +19,19 @@ function DetailItem({ label, value }) {
 function PassengerProfile({ passenger }) {
   return (
     <div className="space-y-2">
-      {/* header */}
-      <div className="flex items-center justify-between mb-7">
+      <div className="flex items-center justify-between mb-5">
         <div className="space-y-1 text-sm">
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-medium tracking-tight">
-              Passenger Informations
+              Passenger Profile
             </h3>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => console.log("Edit passenger")}
-              className="size-7"
-            >
-              <Pencil className="size-4" />
-            </Button>
           </div>
 
           <p className="text-xs text-muted-foreground">
-            View passenger profile and booking history.
+            View your past rides, deliveries, and trip receipts.
           </p>
         </div>
       </div>
-
       <section className="">
         <h3 className="text-sm">Personal Information</h3>
 
@@ -237,6 +226,29 @@ export default function PassengerDetail() {
 
   return (
     <div className="space-y-3 text-sm">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-7">
+        <div className="space-y-1 text-sm">
+          <div className="flex items-center gap-2">
+            <h3 className="text-lg font-medium tracking-tight">
+              Passenger Informations
+            </h3>
+          </div>
+
+          <p className="text-xs text-muted-foreground">
+            View passenger profile and booking history.
+          </p>
+        </div>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigate("/passengers")}
+          className="gap-2"
+        >
+          <ArrowLeft className="size-4" />
+        </Button>
+      </div>
       {/* Passenger Tabs */}
       <Tabs defaultValue="profile" className="w-full">
         <div className="flex items-center justify-between">
@@ -246,15 +258,6 @@ export default function PassengerDetail() {
               Booking ({sampleBookings.length})
             </TabsTrigger>
           </TabsList>
-
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate("/passengers")}
-            className="gap-2"
-          >
-            <ArrowLeft className="size-4" />
-          </Button>
         </div>
 
         <Separator className="my-3" />

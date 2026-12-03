@@ -305,9 +305,13 @@ export default function DriversPage() {
             {currentData.length > 0 ? (
               currentData.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell className="font-medium">{item.name}</TableCell>
+                  <TableCell className="font-medium">
+                    {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
+                  </TableCell>
 
-                  <TableCell>{item.email}</TableCell>
+                  <TableCell>
+                    {item.email.charAt(0).toUpperCase() + item.email.slice(1)}
+                  </TableCell>
 
                   <TableCell>{item.phone}</TableCell>
 
