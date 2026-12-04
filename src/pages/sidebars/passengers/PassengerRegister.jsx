@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  X,
   ArrowLeft,
   UserRound,
   ShieldCheck,
@@ -42,6 +41,7 @@ export default function PassengerRegister() {
     c_password: "",
   });
 
+  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -51,6 +51,7 @@ export default function PassengerRegister() {
     }));
   };
 
+  // Handle payment method changes
   const handlePaymentChange = (value) => {
     setFormData((prev) => ({
       ...prev,
@@ -58,6 +59,7 @@ export default function PassengerRegister() {
     }));
   };
 
+  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -70,37 +72,41 @@ export default function PassengerRegister() {
 
     toast.success("Passenger registration successful!");
 
+    // Replace with your Laravel API request.
     navigate("/signIn");
   };
 
+  // Section Header
   const SectionHeader = ({ icon: Icon, title, description }) => (
-    <div className="mb-5 flex items-center gap-3">
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted">
+    <div className="mb-4 flex items-center gap-2.5">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
         <Icon className="size-4 text-muted-foreground" />
       </div>
 
-      <div className="space-y-0.5">
+      <div className="min-w-0 space-y-0.5">
         <h3 className="text-sm font-semibold">{title}</h3>
         <p className="text-xs text-muted-foreground">{description}</p>
       </div>
     </div>
   );
 
+  // Information Section
   const Section = ({ children, icon, title, description }) => (
-    <section className="rounded-xl border p-4">
+    <section className="flex h-full flex-col rounded-xl border p-3">
       <SectionHeader icon={icon} title={title} description={description} />
+
       {children}
     </section>
   );
 
   return (
-    <div className="relative w-full px-4  md:px-0">
-      {/* Close Button */}
+    <div className="relative w-full px-4 md:px-0">
+      {/* Back Button */}
       <Button
         type="button"
         variant="ghost"
-        size="icon"
-        className="absolute right-4 top-4"
+        size="sm"
+        className="absolute right-0 top-0 gap-2"
         onClick={() => navigate("/passengers")}
       >
         <ArrowLeft className="size-4" />
@@ -108,8 +114,7 @@ export default function PassengerRegister() {
       </Button>
 
       {/* Page Header */}
-
-      <div className="space-y-1 mb-5">
+      <div className="mb-4 space-y-1 pr-20">
         <h3 className="text-lg font-medium tracking-tight">
           Passenger Registration
         </h3>
@@ -120,18 +125,22 @@ export default function PassengerRegister() {
       </div>
 
       <form onSubmit={handleSubmit}>
-        <FieldSet className="space-y-4">
+        <FieldSet className="space-y-3">
           {/* TWO-COLUMN CATEGORY GRID */}
-          <div className="grid auto-rows-fr grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {/* ================================= */}
             {/* PERSONAL INFORMATION */}
+            {/* ================================= */}
+
             <Section
               icon={UserRound}
               title="Personal Information"
               description="Manage the passenger's personal details."
             >
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="name">Full Name</FieldLabel>
+
                   <Input
                     id="name"
                     name="name"
@@ -144,6 +153,7 @@ export default function PassengerRegister() {
 
                 <Field>
                   <FieldLabel htmlFor="email">Email Address</FieldLabel>
+
                   <Input
                     id="email"
                     name="email"
@@ -155,8 +165,9 @@ export default function PassengerRegister() {
                   />
                 </Field>
 
-                <Field>
+                <Field className="sm:col-span-2">
                   <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
+
                   <Input
                     id="phone"
                     name="phone"
@@ -170,24 +181,29 @@ export default function PassengerRegister() {
               </div>
             </Section>
 
+            {/* ================================= */}
             {/* ACCOUNT INFORMATION */}
+            {/* ================================= */}
+
             <Section
               icon={ShieldCheck}
               title="Account Information"
               description="Manage passenger account settings and preferences."
             >
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="role">Role</FieldLabel>
+
                   <Input id="role" value={formData.role} disabled />
                 </Field>
 
                 <Field>
                   <FieldLabel htmlFor="status">Account Status</FieldLabel>
+
                   <Input id="status" value={formData.status} disabled />
                 </Field>
 
-                <Field>
+                <Field className="sm:col-span-2">
                   <FieldLabel htmlFor="preferred_payment_method">
                     Preferred Payment Method
                   </FieldLabel>
@@ -205,6 +221,7 @@ export default function PassengerRegister() {
 
                     <SelectContent>
                       <SelectItem value="cash">Cash</SelectItem>
+
                       <SelectItem value="gcash">GCash</SelectItem>
                     </SelectContent>
                   </Select>
@@ -212,17 +229,21 @@ export default function PassengerRegister() {
               </div>
             </Section>
 
+            {/* ================================= */}
             {/* EMERGENCY INFORMATION */}
+            {/* ================================= */}
+
             <Section
               icon={Phone}
               title="Emergency Information"
               description="Emergency contact details and additional instructions."
             >
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="emergency_contact_name">
                     Emergency Contact Name
                   </FieldLabel>
+
                   <Input
                     id="emergency_contact_name"
                     name="emergency_contact_name"
@@ -236,6 +257,7 @@ export default function PassengerRegister() {
                   <FieldLabel htmlFor="emergency_contact_phone">
                     Emergency Contact Phone
                   </FieldLabel>
+
                   <Input
                     id="emergency_contact_phone"
                     name="emergency_contact_phone"
@@ -246,31 +268,36 @@ export default function PassengerRegister() {
                   />
                 </Field>
 
-                <Field>
+                <Field className="sm:col-span-2">
                   <FieldLabel htmlFor="special_instructions">
                     Special Instructions
                   </FieldLabel>
+
                   <Textarea
                     id="special_instructions"
                     name="special_instructions"
                     placeholder="Enter any special instructions (optional)"
                     value={formData.special_instructions}
                     onChange={handleChange}
-                    rows={3}
+                    rows={2}
                   />
                 </Field>
               </div>
             </Section>
 
+            {/* ================================= */}
             {/* SECURITY INFORMATION */}
+            {/* ================================= */}
+
             <Section
               icon={LockKeyhole}
               title="Security Information"
               description="Create a secure password for your passenger account."
             >
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-1">
                 <Field>
                   <FieldLabel htmlFor="password">Password</FieldLabel>
+
                   <Input
                     id="password"
                     name="password"
@@ -284,6 +311,7 @@ export default function PassengerRegister() {
 
                 <Field>
                   <FieldLabel htmlFor="c_password">Confirm Password</FieldLabel>
+
                   <Input
                     id="c_password"
                     name="c_password"
@@ -299,7 +327,7 @@ export default function PassengerRegister() {
           </div>
 
           {/* FORM ACTIONS */}
-          <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+          <div className="flex justify-end pt-1">
             <Button type="submit">Register</Button>
           </div>
         </FieldSet>
