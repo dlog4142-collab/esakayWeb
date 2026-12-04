@@ -12,6 +12,8 @@ import {
   CalendarDays,
   PhilippinePeso,
   Clock,
+  Phone,
+  ShieldCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -471,114 +473,242 @@ function DetailSelect({ label, value, options = [] }) {
 ========================================================= */
 
 function ProfileTab({ driver }) {
+  const formData = driver;
+
+  const initials = (formData.name || "Unknown Driver")
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
-              <UserRound className="size-5 text-muted-foreground" />
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      {/* LEFT PROFILE SIDEBAR */}
+      <div className="lg:col-span-3">
+        <Card>
+          <CardContent className="space-y-5 p-5">
+            {/* AVATAR */}
+            <div className="flex flex-col items-center space-y-3 text-center">
+              <div className="flex size-20 items-center justify-center rounded-full border-2 border-dashed border-primary bg-muted">
+                <span className="text-2xl font-semibold text-primary">
+                  {initials}
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold">
+                  {formData.name || "Unknown Driver"}
+                </h3>
+
+                <p className="text-xs text-muted-foreground">
+                  {formData.email || "No email"}
+                </p>
+              </div>
+
+              <Badge
+                variant="secondary"
+                className="text-xs font-normal capitalize"
+              >
+                {formatLabel(formData.role)}
+              </Badge>
             </div>
 
-            <div>
-              <CardTitle className="text-sm">Personal Information</CardTitle>
+            <Separator />
 
-              <CardDescription className="text-xs">
-                Driver's basic account information.
-              </CardDescription>
-            </div>
-          </div>
-        </CardHeader>
+            {/* STATISTICS */}
+            <div className="grid grid-cols-2 divide-x">
+              <div className="space-y-1 px-2 text-center">
+                <div className="flex justify-center">
+                  <StatusBadge status={formData.verification_status} />
+                </div>
 
-        <CardContent>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <DetailInput label="Full Name" value={driver.name} />
+                <p className="text-xs text-muted-foreground">Verification</p>
+              </div>
 
-            <DetailInput label="Email Address" value={driver.email} />
+              <div className="space-y-1 px-2 text-center">
+                <div className="flex justify-center">
+                  <StatusBadge status={formData.status} />
+                </div>
 
-            <DetailInput label="Phone Number" value={driver.phone} />
-
-            <DetailSelect
-              label="Role"
-              value={driver.role}
-              options={[
-                { value: "passenger", label: "Passenger" },
-                { value: "driver", label: "Driver" },
-                { value: "admin", label: "Admin" },
-              ]}
-            />
-
-            <DetailSelect
-              label="Account Status"
-              value={driver.status}
-              options={[
-                { value: "active", label: "Active" },
-                { value: "inactive", label: "Inactive" },
-                { value: "suspended", label: "Suspended" },
-              ]}
-            />
-
-            <DetailInput
-              label="Email Verified At"
-              value={formatDate(driver.email_verified_at)}
-            />
-
-            <DetailInput
-              label="Account Created"
-              value={formatDate(driver.created_at)}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
-              <CarFront className="size-5 text-muted-foreground" />
-            </div>
-
-            <div>
-              <CardTitle className="text-sm">Driver Information</CardTitle>
-
-              <CardDescription className="text-xs">
-                License and driver verification details.
-              </CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <DetailInput label="License Number" value={driver.license_number} />
-
-            <DetailInput
-              label="License Expiry"
-              value={formatDate(driver.license_expiry)}
-            />
-
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">
-                Verification Status
-              </Label>
-
-              <div className="flex h-9 items-center">
-                <StatusBadge status={driver.verification_status} />
+                <p className="text-xs text-muted-foreground">Account Status</p>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">
-                Availability Status
-              </Label>
+            <Separator />
 
-              <div className="flex h-9 items-center">
-                <StatusBadge status={driver.availability_status} />
+            {/* PROFILE SUMMARY */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 rounded-md bg-primary/10 px-3 py-2.5 text-primary">
+                <CarFront className="size-4" />
+
+                <span className="text-xs font-medium">Driver Profile</span>
+              </div>
+
+              {/* LICENSE NUMBER */}
+              <div className="flex items-center gap-3 rounded-md bg-muted px-3 py-2.5">
+                <ShieldCheck className="size-4 shrink-0 text-muted-foreground" />
+
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">
+                    License Number
+                  </p>
+
+                  <p className="truncate text-xs font-medium">
+                    {formData.license_number || "Not specified"}
+                  </p>
+                </div>
+              </div>
+
+              {/* CONTACT NUMBER */}
+              <div className="flex items-center gap-3 rounded-md bg-muted px-3 py-2.5">
+                <Phone className="size-4 shrink-0 text-muted-foreground" />
+
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">
+                    Contact Number
+                  </p>
+
+                  <p className="truncate text-xs font-medium">
+                    {formData.phone || "Not specified"}
+                  </p>
+                </div>
+              </div>
+
+              {/* AVAILABILITY STATUS */}
+              <div className="flex items-center gap-3 rounded-md bg-muted px-3 py-2.5">
+                <UserRound className="size-4 shrink-0 text-muted-foreground" />
+
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">
+                    Availability Status
+                  </p>
+
+                  <p className="truncate text-xs font-medium">
+                    {formatLabel(formData.availability_status)}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* RIGHT PROFILE INFORMATION */}
+      <div className="space-y-6 lg:col-span-9">
+        {/* PERSONAL INFORMATION */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <UserRound className="size-5 text-muted-foreground" />
+              </div>
+
+              <div>
+                <CardTitle className="text-sm">Personal Information</CardTitle>
+
+                <CardDescription className="text-xs">
+                  Driver's basic account information.
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+
+          <CardContent>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <DetailInput label="Full Name" value={formData.name} />
+
+              <DetailInput label="Email Address" value={formData.email} />
+
+              <DetailInput label="Phone Number" value={formData.phone} />
+
+              <DetailSelect
+                label="Role"
+                value={formData.role}
+                options={[
+                  { value: "passenger", label: "Passenger" },
+                  { value: "driver", label: "Driver" },
+                  { value: "admin", label: "Admin" },
+                ]}
+              />
+
+              <DetailSelect
+                label="Account Status"
+                value={formData.status}
+                options={[
+                  { value: "active", label: "Active" },
+                  { value: "inactive", label: "Inactive" },
+                  { value: "suspended", label: "Suspended" },
+                ]}
+              />
+
+              <DetailInput
+                label="Email Verified At"
+                value={formatDate(formData.email_verified_at)}
+              />
+
+              <DetailInput
+                label="Account Created"
+                value={formatDate(formData.created_at)}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* DRIVER INFORMATION */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <CarFront className="size-5 text-muted-foreground" />
+              </div>
+
+              <div>
+                <CardTitle className="text-sm">Driver Information</CardTitle>
+
+                <CardDescription className="text-xs">
+                  License and driver verification details.
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+
+          <CardContent>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <DetailInput
+                label="License Number"
+                value={formData.license_number}
+              />
+
+              <DetailInput
+                label="License Expiry"
+                value={formatDate(formData.license_expiry)}
+              />
+
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">
+                  Verification Status
+                </Label>
+
+                <div className="flex h-9 items-center">
+                  <StatusBadge status={formData.verification_status} />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">
+                  Availability Status
+                </Label>
+
+                <div className="flex h-9 items-center">
+                  <StatusBadge status={formData.availability_status} />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
@@ -1003,12 +1133,8 @@ export default function DriversDetailPage() {
   const receivedDriver = location.state?.driver;
 
   /*
-   * IMPORTANT:
    * Check array length instead of using ||.
-   *
    * An empty array [] is truthy in JavaScript.
-   * Therefore, driver.vehicles || sampleDriver.vehicles
-   * will not use the sample data when vehicles is [].
    */
 
   const vehicles =
