@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 
 import {
@@ -15,15 +16,27 @@ import {
 
 import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 
-export default function SignUpPage() {
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+export default function PassengerRegisterPage() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: "admin",
-    email: "admin@example.com",
-    phone: "09123456789",
-    password: "123456",
-    c_password: "123456",
+    name: "",
+    email: "",
+    phone: "",
+    preferred_payment_method: "cash",
+    emergency_contact_name: "",
+    emergency_contact_phone: "",
+    special_instructions: "",
+    password: "",
+    c_password: "",
   });
 
   const handleChange = (e) => {
@@ -35,93 +48,168 @@ export default function SignUpPage() {
     }));
   };
 
+  const handlePaymentChange = (value) => {
+    setFormData((prev) => ({
+      ...prev,
+      preferred_payment_method: value,
+    }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    toast.success("User registered successfully!");
+    if (formData.password !== formData.c_password) {
+      toast.error("Passwords do not match.");
+      return;
+    }
 
-    console.log(formData);
-  };
+    console.log("Passenger Registration:", formData);
 
-  const handleSignIn = () => {
+    toast.success("Passenger registration successful!");
+
+    // Replace this placeholder with your API registration request.
     navigate("/signIn");
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-6">
-      <Card className="relative w-full max-w-md">
-        {/* Close Button */}
+    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
+      <Card className="relative w-full max-w-3xl">
         <Button
           type="button"
           variant="ghost"
           size="icon"
           className="absolute right-4 top-4"
-          onClick={() => handleSignIn()}
+          onClick={() => navigate("/signIn")}
         >
           <X className="size-4" />
-          <span className="sr-only">Back to login</span>
         </Button>
 
-        <CardHeader>
-          <CardTitle className="text-2xl">Create an account</CardTitle>
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-2xl font-bold">
+            Passenger Registration
+          </CardTitle>
 
           <CardDescription>
-            Enter your information below to create your account.
+            Create your passenger account to start using eSakay.
           </CardDescription>
         </CardHeader>
 
         <CardContent>
           <form onSubmit={handleSubmit}>
             <FieldSet>
-              <FieldGroup>
+              <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {/* Full Name */}
                 <Field>
                   <FieldLabel htmlFor="name">Full Name</FieldLabel>
-
                   <Input
                     id="name"
                     name="name"
-                    type="text"
-                    placeholder="John Doe"
+                    placeholder="Enter your full name"
                     value={formData.name}
                     onChange={handleChange}
-                    autoComplete="name"
                     required
                   />
                 </Field>
 
+                {/* Email */}
                 <Field>
                   <FieldLabel htmlFor="email">Email Address</FieldLabel>
-
                   <Input
                     id="email"
                     name="email"
                     type="email"
-                    placeholder="hello@example.com"
+                    placeholder="Enter your email"
                     value={formData.email}
                     onChange={handleChange}
-                    autoComplete="email"
                     required
                   />
                 </Field>
 
+                {/* Phone */}
                 <Field>
                   <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
-
                   <Input
                     id="phone"
                     name="phone"
                     type="tel"
-                    placeholder="09123456789"
+                    placeholder="Enter your phone number"
                     value={formData.phone}
                     onChange={handleChange}
-                    autoComplete="tel"
                     required
                   />
                 </Field>
 
+                {/* Preferred Payment Method */}
+                <Field>
+                  <FieldLabel htmlFor="preferred_payment_method">
+                    Preferred Payment Method
+                  </FieldLabel>
+
+                  <Select
+                    value={formData.preferred_payment_method}
+                    onValueChange={handlePaymentChange}
+                  >
+                    <SelectTrigger
+                      id="preferred_payment_method"
+                      className="w-full"
+                    >
+                      <SelectValue placeholder="Select payment method" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                      <SelectItem value="cash">Cash</SelectItem>
+                      <SelectItem value="gcash">GCash</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
+
+                {/* Emergency Contact Name */}
+                <Field>
+                  <FieldLabel htmlFor="emergency_contact_name">
+                    Emergency Contact Name
+                  </FieldLabel>
+                  <Input
+                    id="emergency_contact_name"
+                    name="emergency_contact_name"
+                    placeholder="Enter contact name"
+                    value={formData.emergency_contact_name}
+                    onChange={handleChange}
+                  />
+                </Field>
+
+                {/* Emergency Contact Phone */}
+                <Field>
+                  <FieldLabel htmlFor="emergency_contact_phone">
+                    Emergency Contact Phone
+                  </FieldLabel>
+                  <Input
+                    id="emergency_contact_phone"
+                    name="emergency_contact_phone"
+                    type="tel"
+                    placeholder="Enter contact number"
+                    value={formData.emergency_contact_phone}
+                    onChange={handleChange}
+                  />
+                </Field>
+
+                {/* Special Instructions */}
+                <Field className="md:col-span-2">
+                  <FieldLabel htmlFor="special_instructions">
+                    Special Instructions
+                  </FieldLabel>
+                  <Textarea
+                    id="special_instructions"
+                    name="special_instructions"
+                    placeholder="Enter any special instructions (optional)"
+                    value={formData.special_instructions}
+                    onChange={handleChange}
+                    rows={3}
+                  />
+                </Field>
+
+                {/* Password */}
                 <Field>
                   <FieldLabel htmlFor="password">Password</FieldLabel>
-
                   <Input
                     id="password"
                     name="password"
@@ -129,14 +217,13 @@ export default function SignUpPage() {
                     placeholder="Enter your password"
                     value={formData.password}
                     onChange={handleChange}
-                    autoComplete="new-password"
                     required
                   />
                 </Field>
 
+                {/* Confirm Password */}
                 <Field>
                   <FieldLabel htmlFor="c_password">Confirm Password</FieldLabel>
-
                   <Input
                     id="c_password"
                     name="c_password"
@@ -144,16 +231,15 @@ export default function SignUpPage() {
                     placeholder="Confirm your password"
                     value={formData.c_password}
                     onChange={handleChange}
-                    autoComplete="new-password"
                     required
                   />
                 </Field>
               </FieldGroup>
-            </FieldSet>
 
-            <Button type="submit" className="mt-6 w-full">
-              Create Account
-            </Button>
+              <Button type="submit" className="mt-6 w-full">
+                Register as Passenger
+              </Button>
+            </FieldSet>
           </form>
         </CardContent>
       </Card>

@@ -8,6 +8,10 @@ import {
   CalendarCheck,
   ChevronDown,
   UserRound,
+  MapPin,
+  CalendarDays,
+  PhilippinePeso,
+  Clock,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -40,22 +44,27 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// ----------------------------------------------------------------------
-// Dummy Data
-// ----------------------------------------------------------------------
+/* =========================================================
+   SAMPLE DRIVER DATA
+========================================================= */
 
 const sampleDriver = {
   id: 1,
   user_id: 15,
+
   name: "Juan Dela Cruz",
   email: "juan.delacruz@example.com",
   phone: "09123456789",
+
   role: "driver",
   status: "active",
+
   email_verified_at: "2026-11-15",
   created_at: "2026-10-12",
+
   license_number: "N01-23-456789",
   license_expiry: "2028-06-15",
+
   verification_status: "verified",
   availability_status: "online",
 
@@ -63,90 +72,291 @@ const sampleDriver = {
     {
       id: 1,
       vehicle_type: "SUV",
-      seaters: 7,
       brand: "Toyota",
       model: "Fortuner",
       plate_number: "ABC 1234",
       color: "Black",
-      created_at: "2026-10-15",
+      seaters: 7,
+
       maintenance: [
         {
           id: 1,
-          maintenance_type: "oil_change",
+          maintenance_type: "Preventive",
+          title: "Oil Change",
           description: "Regular engine oil replacement.",
           maintenance_date: "2026-11-10",
           cost: 2500,
           status: "completed",
           priority: "medium",
-          next_maintenance_date: "2027-02-10",
         },
         {
           id: 2,
-          maintenance_type: "brake_service",
-          description: "Brake pad inspection and replacement.",
+          maintenance_type: "Repair",
+          title: "Brake Service",
+          description: "Brake inspection and replacement.",
           maintenance_date: "2026-12-15",
           cost: 4500,
           status: "scheduled",
           priority: "high",
-          next_maintenance_date: null,
         },
       ],
     },
     {
       id: 2,
       vehicle_type: "Sedan",
-      seaters: 5,
       brand: "Toyota",
       model: "Vios",
       plate_number: "XYZ 5678",
       color: "White",
-      created_at: "2026-10-20",
-      maintenance: [],
+      seaters: 5,
+
+      maintenance: [
+        {
+          id: 3,
+          maintenance_type: "Inspection",
+          title: "Engine Inspection",
+          description: "General engine condition inspection.",
+          maintenance_date: "2026-11-18",
+          cost: 1500,
+          status: "completed",
+          priority: "low",
+        },
+      ],
+    },
+    {
+      id: 3,
+      vehicle_type: "MPV",
+      brand: "Mitsubishi",
+      model: "Xpander",
+      plate_number: "DEF 9012",
+      color: "Silver",
+      seaters: 7,
+
+      maintenance: [
+        {
+          id: 4,
+          maintenance_type: "Repair",
+          title: "Air Conditioning Service",
+          description: "Air conditioning system maintenance.",
+          maintenance_date: "2026-12-20",
+          cost: 3000,
+          status: "scheduled",
+          priority: "medium",
+        },
+      ],
+    },
+    {
+      id: 4,
+      vehicle_type: "SUV",
+      brand: "Honda",
+      model: "BR-V",
+      plate_number: "GHI 3456",
+      color: "Gray",
+      seaters: 7,
+
+      maintenance: [
+        {
+          id: 5,
+          maintenance_type: "Replacement",
+          title: "Tire Replacement",
+          description: "Replacement of worn-out tires.",
+          maintenance_date: "2026-11-22",
+          cost: 8500,
+          status: "completed",
+          priority: "high",
+        },
+      ],
+    },
+    {
+      id: 5,
+      vehicle_type: "Van",
+      brand: "Toyota",
+      model: "HiAce",
+      plate_number: "JKL 7890",
+      color: "White",
+      seaters: 12,
+
+      maintenance: [
+        {
+          id: 6,
+          maintenance_type: "Inspection",
+          title: "General Inspection",
+          description: "Overall vehicle condition inspection.",
+          maintenance_date: "2026-12-25",
+          cost: 2000,
+          status: "scheduled",
+          priority: "low",
+        },
+      ],
     },
   ],
 
   bookings: [
     {
       id: 101,
-      pickup_address: "Robinsons Place Tacloban",
-      destination_address: "Daniel Z. Romualdez Airport",
-      distance_km: 8.5,
-      fare: 250,
+      pickup_address: "Downtown Tacloban City",
+      destination_address: "Robinsons Place Tacloban",
+      distance_km: 3.5,
+      fare: 150,
       status: "completed",
-      booked_at: "2026-11-28 09:30:00",
-      completed_at: "2026-11-28 10:00:00",
+      booked_at: "2026-11-01 08:30:00",
+      completed_at: "2026-11-01 09:00:00",
     },
     {
       id: 102,
-      pickup_address: "Tacloban City Hall",
-      destination_address: "Palo, Leyte",
-      distance_km: 12.4,
-      fare: 350,
+      pickup_address: "Palo Municipal Hall",
+      destination_address: "Tacloban City Convention Center",
+      distance_km: 7.2,
+      fare: 250,
       status: "completed",
-      booked_at: "2026-11-27 13:00:00",
-      completed_at: "2026-11-27 13:45:00",
+      booked_at: "2026-11-02 10:00:00",
+      completed_at: "2026-11-02 10:45:00",
     },
     {
       id: 103,
-      pickup_address: "Downtown Tacloban",
-      destination_address: "Sagkahan National High School",
-      distance_km: 4.2,
-      fare: 150,
+      pickup_address: "Robinsons Place Tacloban",
+      destination_address: "Eastern Visayas State University",
+      distance_km: 4.1,
+      fare: 180,
+      status: "completed",
+      booked_at: "2026-11-03 13:00:00",
+      completed_at: "2026-11-03 13:35:00",
+    },
+    {
+      id: 104,
+      pickup_address: "Tacloban City Hall",
+      destination_address: "Daniel Z. Romualdez Airport",
+      distance_km: 9.5,
+      fare: 350,
+      status: "completed",
+      booked_at: "2026-11-04 07:00:00",
+      completed_at: "2026-11-04 07:50:00",
+    },
+    {
+      id: 105,
+      pickup_address: "Palo Public Market",
+      destination_address: "Robinsons Place Tacloban",
+      distance_km: 6.8,
+      fare: 230,
       status: "cancelled",
-      booked_at: "2026-11-26 08:00:00",
+      booked_at: "2026-11-05 11:00:00",
+      completed_at: null,
+    },
+    {
+      id: 106,
+      pickup_address: "Downtown Tacloban City",
+      destination_address: "San Juanico Bridge",
+      distance_km: 12.5,
+      fare: 400,
+      status: "completed",
+      booked_at: "2026-11-06 14:00:00",
+      completed_at: "2026-11-06 15:00:00",
+    },
+    {
+      id: 107,
+      pickup_address: "Tacloban City Hall",
+      destination_address: "Palo Municipal Hall",
+      distance_km: 5.4,
+      fare: 200,
+      status: "completed",
+      booked_at: "2026-11-07 09:00:00",
+      completed_at: "2026-11-07 09:40:00",
+    },
+    {
+      id: 108,
+      pickup_address: "Robinsons Place Tacloban",
+      destination_address: "Downtown Tacloban City",
+      distance_km: 3.2,
+      fare: 150,
+      status: "pending",
+      booked_at: "2026-11-08 10:30:00",
+      completed_at: null,
+    },
+    {
+      id: 109,
+      pickup_address: "Daniel Z. Romualdez Airport",
+      destination_address: "Tacloban City Hall",
+      distance_km: 9.1,
+      fare: 350,
+      status: "completed",
+      booked_at: "2026-11-09 06:00:00",
+      completed_at: "2026-11-09 06:50:00",
+    },
+    {
+      id: 110,
+      pickup_address: "Palo Municipal Hall",
+      destination_address: "Eastern Visayas State University",
+      distance_km: 8.3,
+      fare: 280,
+      status: "cancelled",
+      booked_at: "2026-11-10 12:00:00",
+      completed_at: null,
+    },
+    {
+      id: 111,
+      pickup_address: "Downtown Tacloban City",
+      destination_address: "Robinsons Place Tacloban",
+      distance_km: 3.5,
+      fare: 150,
+      status: "completed",
+      booked_at: "2026-11-11 08:00:00",
+      completed_at: "2026-11-11 08:30:00",
+    },
+    {
+      id: 112,
+      pickup_address: "Tacloban City Hall",
+      destination_address: "San Juanico Bridge",
+      distance_km: 11.8,
+      fare: 400,
+      status: "ongoing",
+      booked_at: "2026-11-12 15:00:00",
+      completed_at: null,
+    },
+    {
+      id: 113,
+      pickup_address: "Robinsons Place Tacloban",
+      destination_address: "Palo Public Market",
+      distance_km: 6.5,
+      fare: 230,
+      status: "completed",
+      booked_at: "2026-11-13 11:00:00",
+      completed_at: "2026-11-13 11:40:00",
+    },
+    {
+      id: 114,
+      pickup_address: "Downtown Tacloban City",
+      destination_address: "Daniel Z. Romualdez Airport",
+      distance_km: 9.3,
+      fare: 350,
+      status: "pending",
+      booked_at: "2026-11-14 16:00:00",
+      completed_at: null,
+    },
+    {
+      id: 115,
+      pickup_address: "Palo Municipal Hall",
+      destination_address: "Tacloban City Hall",
+      distance_km: 5.2,
+      fare: 200,
+      status: "cancelled",
+      booked_at: "2026-11-15 09:00:00",
       completed_at: null,
     },
   ],
 };
 
-// ----------------------------------------------------------------------
-// Helpers
-// ----------------------------------------------------------------------
+/* =========================================================
+   HELPER FUNCTIONS
+========================================================= */
 
 const formatDate = (date) => {
   if (!date) return "N/A";
 
-  return new Date(date).toLocaleDateString("en-PH", {
+  const parsedDate = new Date(String(date).replace(" ", "T"));
+
+  if (Number.isNaN(parsedDate.getTime())) return "N/A";
+
+  return parsedDate.toLocaleDateString("en-PH", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -156,31 +366,36 @@ const formatDate = (date) => {
 const formatDateTime = (date) => {
   if (!date) return "N/A";
 
-  return new Date(date).toLocaleString("en-PH", {
+  const parsedDate = new Date(String(date).replace(" ", "T"));
+
+  if (Number.isNaN(parsedDate.getTime())) return "N/A";
+
+  return parsedDate.toLocaleString("en-PH", {
     year: "numeric",
     month: "short",
     day: "numeric",
-    hour: "numeric",
+    hour: "2-digit",
     minute: "2-digit",
   });
 };
 
-const formatCurrency = (amount) =>
-  new Intl.NumberFormat("en-PH", {
+const formatCurrency = (amount) => {
+  return new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
-  }).format(amount ?? 0);
+  }).format(Number(amount) || 0);
+};
 
 const formatLabel = (value) => {
   if (!value) return "N/A";
 
   return String(value)
     .replaceAll("_", " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 };
 
 const getStatusVariant = (status) => {
-  switch (status) {
+  switch (String(status || "").toLowerCase()) {
     case "active":
     case "verified":
     case "online":
@@ -188,14 +403,14 @@ const getStatusVariant = (status) => {
       return "default";
 
     case "pending":
-    case "offline":
     case "scheduled":
-    case "inactive":
+    case "in_progress":
+    case "ongoing":
       return "secondary";
 
-    case "rejected":
-    case "suspended":
     case "cancelled":
+    case "suspended":
+    case "inactive":
       return "destructive";
 
     default:
@@ -205,57 +420,43 @@ const getStatusVariant = (status) => {
 
 function StatusBadge({ status }) {
   return (
-    <Badge variant={getStatusVariant(status)}>{formatLabel(status)}</Badge>
+    <Badge variant={getStatusVariant(status)} className="capitalize">
+      {formatLabel(status)}
+    </Badge>
   );
 }
 
-// ----------------------------------------------------------------------
-// Reusable Input
-// ----------------------------------------------------------------------
+/* =========================================================
+   DETAIL INPUT
+========================================================= */
 
-function DetailInput({ label, name, value, onChange, type = "text" }) {
+function DetailInput({ label, value, type = "text" }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={name} className="text-xs font-normal">
-        {label}
-      </Label>
+      <Label className="text-xs text-muted-foreground">{label}</Label>
 
-      <Input
-        id={name}
-        name={name}
-        type={type}
-        value={value ?? ""}
-        onChange={onChange}
-        className="h-9 text-xs"
-      />
+      <Input type={type} value={value ?? ""} readOnly className="h-9 text-xs" />
     </div>
   );
 }
 
-// ----------------------------------------------------------------------
-// Reusable Select Input
-// ----------------------------------------------------------------------
+/* =========================================================
+   DETAIL SELECT
+========================================================= */
 
-function DetailSelect({ label, name, value, onChange, options }) {
+function DetailSelect({ label, value, options = [] }) {
   return (
     <div className="space-y-2">
-      <Label className="text-xs font-normal">{label}</Label>
+      <Label className="text-xs text-muted-foreground">{label}</Label>
 
-      <Select
-        value={value}
-        onValueChange={(newValue) => onChange(name, newValue)}
-      >
-        <SelectTrigger className="h-9 w-full text-sm ">
-          <SelectValue placeholder={`Select ${label}`} />
+      <Select value={value || ""} disabled>
+        <SelectTrigger className="h-9 w-full text-xs">
+          <SelectValue placeholder="Select value" />
         </SelectTrigger>
 
         <SelectContent>
           {options.map((option) => (
-            <SelectItem
-              key={option.value}
-              value={option.value}
-              className="text-xs"
-            >
+            <SelectItem key={option.value} value={option.value}>
               {option.label}
             </SelectItem>
           ))}
@@ -265,403 +466,231 @@ function DetailSelect({ label, name, value, onChange, options }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// Profile Tab
-// ----------------------------------------------------------------------
+/* =========================================================
+   PROFILE TAB
+========================================================= */
 
 function ProfileTab({ driver }) {
-  const initialData = {
-    name: driver.name || "",
-    email: driver.email || "",
-    phone: driver.phone || "",
-    role: driver.role || "driver",
-    status: driver.status || "active",
-    verification_status: driver.verification_status || "",
-    availability_status: driver.availability_status || "",
-    license_number: driver.license_number || "",
-    license_expiry: driver.license_expiry || "",
-  };
-
-  const [formData, setFormData] = useState(initialData);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSelectChange = (name, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleUpdate = (e) => {
-    e.preventDefault();
-
-    console.log("UPDATED DRIVER:", {
-      id: driver.id,
-      user_id: driver.user_id,
-      ...formData,
-    });
-  };
-
-  const handleReset = () => {
-    setFormData(initialData);
-  };
-
-  const initials = (formData.name || "D")
-    .split(" ")
-    .filter(Boolean)
-    .map((name) => name.charAt(0))
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      {/* LEFT SIDEBAR */}
-      <div className="lg:col-span-3">
-        <div className="rounded-md border bg-card p-5 space-y-5">
-          <div className="flex flex-col items-center text-center space-y-3">
-            <div className="flex size-20 items-center justify-center rounded-full border-2 border-dashed border-primary bg-muted">
-              <span className="text-2xl font-semibold text-primary">
-                {initials}
-              </span>
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+              <UserRound className="size-5 text-muted-foreground" />
             </div>
 
-            <div className="space-y-1">
-              <h3 className="text-sm font-semibold">
-                {formData.name || "Unknown Driver"}
-              </h3>
+            <div>
+              <CardTitle className="text-sm">Personal Information</CardTitle>
 
-              <p className="text-xs text-muted-foreground">
-                {formData.email || "No email"}
-              </p>
-            </div>
-
-            <Badge variant="secondary" className="text-xs font-normal">
-              {formatLabel(formData.role)}
-            </Badge>
-          </div>
-
-          <Separator />
-
-          {/* STATISTICS */}
-          <div className="grid grid-cols-2 divide-x">
-            <div className="text-center space-y-1 px-2">
-              <p className="text-lg font-semibold">
-                {driver.vehicles?.length ?? 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Vehicles</p>
-            </div>
-
-            <div className="text-center space-y-1 px-2">
-              <p className="text-lg font-semibold">
-                {driver.bookings?.length ?? 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Bookings</p>
+              <CardDescription className="text-xs">
+                Driver's basic account information.
+              </CardDescription>
             </div>
           </div>
+        </CardHeader>
 
-          <Separator />
+        <CardContent>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <DetailInput label="Full Name" value={driver.name} />
 
-          {/* ACCOUNT STATUS */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 rounded-md bg-primary/10 px-3 py-2.5 text-primary">
-              <UserRound className="size-4" />
-              <span className="text-xs font-medium">Driver Profile</span>
+            <DetailInput label="Email Address" value={driver.email} />
+
+            <DetailInput label="Phone Number" value={driver.phone} />
+
+            <DetailSelect
+              label="Role"
+              value={driver.role}
+              options={[
+                { value: "passenger", label: "Passenger" },
+                { value: "driver", label: "Driver" },
+                { value: "admin", label: "Admin" },
+              ]}
+            />
+
+            <DetailSelect
+              label="Account Status"
+              value={driver.status}
+              options={[
+                { value: "active", label: "Active" },
+                { value: "inactive", label: "Inactive" },
+                { value: "suspended", label: "Suspended" },
+              ]}
+            />
+
+            <DetailInput
+              label="Email Verified At"
+              value={formatDate(driver.email_verified_at)}
+            />
+
+            <DetailInput
+              label="Account Created"
+              value={formatDate(driver.created_at)}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+              <CarFront className="size-5 text-muted-foreground" />
             </div>
 
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">Account</span>
-              <StatusBadge status={formData.status} />
-            </div>
+            <div>
+              <CardTitle className="text-sm">Driver Information</CardTitle>
 
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">
-                Verification
-              </span>
-              <StatusBadge status={formData.verification_status} />
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">
-                Availability
-              </span>
-              <StatusBadge status={formData.availability_status} />
+              <CardDescription className="text-xs">
+                License and driver verification details.
+              </CardDescription>
             </div>
           </div>
-        </div>
-      </div>
+        </CardHeader>
 
-      {/* RIGHT PROFILE FORM */}
-      <div className="lg:col-span-9">
-        <form onSubmit={handleUpdate} className="rounded-md border bg-card">
-          {/* PERSONAL INFORMATION */}
-          <section>
-            <div className="border-b px-4 py-3">
-              <h3 className="text-xs font-semibold">Personal Information</h3>
-            </div>
+        <CardContent>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <DetailInput label="License Number" value={driver.license_number} />
 
-            <div className="grid grid-cols-1 gap-5 p-4 sm:grid-cols-2">
-              <DetailInput
-                label="Full Name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-              />
+            <DetailInput
+              label="License Expiry"
+              value={formatDate(driver.license_expiry)}
+            />
 
-              <DetailInput
-                label="Email Address"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-              />
+            <div className="space-y-2">
+              <Label className="text-xs text-muted-foreground">
+                Verification Status
+              </Label>
 
-              <DetailInput
-                label="Phone Number"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-              />
-
-              {/* ROLE DROPDOWN */}
-              <DetailSelect
-                label="Role"
-                name="role"
-                value={formData.role}
-                onChange={handleSelectChange}
-                options={[
-                  { label: "Passenger", value: "passenger" },
-                  { label: "Driver", value: "driver" },
-                ]}
-              />
-            </div>
-          </section>
-
-          {/* ACCOUNT INFORMATION */}
-          <section>
-            <div className="border-y px-4 py-3">
-              <h3 className="text-xs font-semibold">Account Information</h3>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 p-4 sm:grid-cols-2">
-              {/* STATUS DROPDOWN */}
-              <DetailSelect
-                label="Account Status"
-                name="status"
-                value={formData.status}
-                onChange={handleSelectChange}
-                options={[
-                  { label: "Active", value: "active" },
-                  { label: "Inactive", value: "inactive" },
-                  { label: "Suspended", value: "suspended" },
-                ]}
-              />
-
-              <DetailInput
-                label="Verification Status"
-                name="verification_status"
-                value={formData.verification_status}
-                onChange={handleChange}
-              />
-
-              <DetailInput
-                label="Availability Status"
-                name="availability_status"
-                value={formData.availability_status}
-                onChange={handleChange}
-              />
-
-              <div className="space-y-2">
-                <Label className="text-xs font-normal">Date Registered</Label>
-
-                <Input
-                  value={formatDate(driver.created_at)}
-                  readOnly
-                  className="h-9 text-xs bg-muted"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-xs font-normal">Email Verified</Label>
-
-                <Input
-                  value={
-                    driver.email_verified_at
-                      ? formatDate(driver.email_verified_at)
-                      : "Not verified"
-                  }
-                  readOnly
-                  className="h-9 text-xs bg-muted"
-                />
+              <div className="flex h-9 items-center">
+                <StatusBadge status={driver.verification_status} />
               </div>
             </div>
-          </section>
 
-          {/* DRIVER DETAILS */}
-          <section>
-            <div className="border-y px-4 py-3">
-              <h3 className="text-xs font-semibold">Driver Details</h3>
+            <div className="space-y-2">
+              <Label className="text-xs text-muted-foreground">
+                Availability Status
+              </Label>
+
+              <div className="flex h-9 items-center">
+                <StatusBadge status={driver.availability_status} />
+              </div>
             </div>
-
-            <div className="grid grid-cols-1 gap-5 p-4 sm:grid-cols-2">
-              <DetailInput
-                label="License Number"
-                name="license_number"
-                value={formData.license_number}
-                onChange={handleChange}
-              />
-
-              <DetailInput
-                label="License Expiry"
-                name="license_expiry"
-                type="date"
-                value={formData.license_expiry}
-                onChange={handleChange}
-              />
-            </div>
-          </section>
-
-          {/* BUTTONS */}
-          <div className="flex justify-end gap-2 border-t p-4">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleReset}
-            >
-              Reset
-            </Button>
-
-            <Button type="submit" size="sm">
-              Update Driver
-            </Button>
           </div>
-        </form>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
 
-// ----------------------------------------------------------------------
-// Reusable Detail Item
-// ----------------------------------------------------------------------
+/* =========================================================
+   DETAIL ITEM
+========================================================= */
 
 function DetailItem({ label, value }) {
   return (
     <div className="space-y-1">
       <p className="text-xs text-muted-foreground">{label}</p>
 
-      <p className="break-words text-xs">{value ?? "N/A"}</p>
+      <p className="text-sm font-medium">{value ?? "N/A"}</p>
     </div>
   );
 }
 
-// ----------------------------------------------------------------------
-// Vehicle Maintenance
-// ----------------------------------------------------------------------
+/* =========================================================
+   VEHICLE MAINTENANCE
+========================================================= */
 
 function VehicleMaintenance({ maintenance = [] }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-      <div className="flex items-center justify-between">
-        <div className="space-y-1">
-          <h5 className="text-xs font-medium">Maintenance History</h5>
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      className="rounded-lg border"
+    >
+      <CollapsibleTrigger asChild>
+        <button
+          type="button"
+          className="flex w-full items-center justify-between p-4 text-left"
+        >
+          <div className="flex items-center gap-2">
+            <Wrench className="size-4 text-muted-foreground" />
 
-          <p className="text-xs text-muted-foreground">
-            View maintenance records for this vehicle.
-          </p>
-        </div>
+            <span className="text-sm font-medium">Maintenance Records</span>
 
-        <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="sm" className="gap-2">
-            {maintenance.length} Records
-            <ChevronDown
-              className={`size-4 transition-transform ${
-                isOpen ? "rotate-180" : ""
-              }`}
-            />
-          </Button>
-        </CollapsibleTrigger>
-      </div>
-
-      <CollapsibleContent className="space-y-3 pt-4">
-        {maintenance.length === 0 ? (
-          <div className="rounded-lg border border-dashed p-6 text-center">
-            <Wrench className="mx-auto mb-2 size-5 text-muted-foreground" />
-
-            <p className="text-sm font-medium">No maintenance records</p>
-
-            <p className="text-xs text-muted-foreground">
-              No maintenance history has been recorded.
-            </p>
+            <Badge variant="secondary">{maintenance.length}</Badge>
           </div>
-        ) : (
-          maintenance.map((record) => (
-            <div key={record.id} className="space-y-4 rounded-lg border p-4">
-              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                <div className="space-y-1">
-                  <h5 className="text-sm font-medium">
-                    {formatLabel(record.maintenance_type)}
-                  </h5>
 
-                  <p className="text-xs text-muted-foreground">
-                    {record.description || "No description provided."}
-                  </p>
-                </div>
+          <ChevronDown
+            className={`size-4 text-muted-foreground transition-transform ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+      </CollapsibleTrigger>
 
-                <div className="flex flex-wrap items-center gap-2">
+      <CollapsibleContent>
+        <Separator />
+
+        <div className="space-y-4 p-4">
+          {maintenance.length > 0 ? (
+            maintenance.map((record) => (
+              <div key={record.id} className="space-y-3 rounded-lg border p-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-medium">{record.title}</p>
+
+                    <p className="text-xs text-muted-foreground">
+                      {formatLabel(record.maintenance_type)}
+                    </p>
+                  </div>
+
                   <StatusBadge status={record.status} />
+                </div>
 
-                  <Badge variant="outline" className="font-normal">
-                    {formatLabel(record.priority)} Priority
-                  </Badge>
+                <p className="text-xs text-muted-foreground">
+                  {record.description}
+                </p>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <DetailItem
+                    label="Maintenance Date"
+                    value={formatDate(record.maintenance_date)}
+                  />
+
+                  <DetailItem
+                    label="Cost"
+                    value={formatCurrency(record.cost)}
+                  />
+
+                  <DetailItem
+                    label="Priority"
+                    value={formatLabel(record.priority)}
+                  />
                 </div>
               </div>
-
-              <Separator />
-
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                <DetailItem
-                  label="Maintenance Date"
-                  value={formatDate(record.maintenance_date)}
-                />
-
-                <DetailItem
-                  label="Maintenance Cost"
-                  value={formatCurrency(record.cost)}
-                />
-
-                <DetailItem
-                  label="Next Maintenance"
-                  value={formatDate(record.next_maintenance_date)}
-                />
-              </div>
-            </div>
-          ))
-        )}
+            ))
+          ) : (
+            <p className="py-4 text-center text-xs text-muted-foreground">
+              No maintenance records found.
+            </p>
+          )}
+        </div>
       </CollapsibleContent>
     </Collapsible>
   );
 }
 
-// ----------------------------------------------------------------------
-// Vehicle Tab
-// ----------------------------------------------------------------------
+/* =========================================================
+   VEHICLE TAB
+========================================================= */
 
 function VehicleTab({ vehicles = [] }) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold">Registered Vehicles</h3>
 
@@ -673,26 +702,14 @@ function VehicleTab({ vehicles = [] }) {
         <Badge variant="secondary">{vehicles.length} Vehicles</Badge>
       </div>
 
-      {vehicles.length === 0 ? (
-        <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <CarFront className="mb-3 size-8 text-muted-foreground" />
-
-            <p className="font-medium">No vehicles registered</p>
-
-            <p className="text-xs text-muted-foreground">
-              This driver has no registered vehicles yet.
-            </p>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="space-y-6">
+      {vehicles.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {vehicles.map((vehicle) => (
             <Card key={vehicle.id}>
               <CardHeader>
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                  <div className="flex items-start gap-2">
-                    <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-muted">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                       <CarFront className="size-5 text-muted-foreground" />
                     </div>
 
@@ -712,22 +729,26 @@ function VehicleTab({ vehicles = [] }) {
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  <DetailItem
-                    label="Vehicle Type"
-                    value={vehicle.vehicle_type}
-                  />
+                <div className="grid grid-cols-2 gap-4">
+                  <DetailItem label="Brand" value={vehicle.brand} />
+
+                  <DetailItem label="Model" value={vehicle.model} />
 
                   <DetailItem
-                    label="Seating Capacity"
-                    value={`${vehicle.seaters ?? "N/A"} Seaters`}
+                    label="Plate Number"
+                    value={vehicle.plate_number}
                   />
 
                   <DetailItem label="Color" value={vehicle.color} />
 
                   <DetailItem
-                    label="Registered Date"
-                    value={formatDate(vehicle.created_at)}
+                    label="Vehicle Type"
+                    value={formatLabel(vehicle.vehicle_type)}
+                  />
+
+                  <DetailItem
+                    label="Seaters"
+                    value={`${vehicle.seaters || 0} Seats`}
                   />
                 </div>
 
@@ -738,76 +759,129 @@ function VehicleTab({ vehicles = [] }) {
             </Card>
           ))}
         </div>
+      ) : (
+        <Card>
+          <CardContent className="py-10 text-center">
+            <CarFront className="mx-auto mb-3 size-8 text-muted-foreground" />
+
+            <p className="text-sm font-medium">No Vehicles Found</p>
+
+            <p className="mt-1 text-xs text-muted-foreground">
+              This driver has no registered vehicles.
+            </p>
+          </CardContent>
+        </Card>
       )}
     </div>
   );
 }
 
-// ----------------------------------------------------------------------
-// Bookings Tab
-// ----------------------------------------------------------------------
+/* =========================================================
+   BOOKINGS TAB
+========================================================= */
 
 function BookingsTab({ bookings = [] }) {
   const completedBookings = bookings.filter(
     (booking) => booking.status === "completed",
-  ).length;
+  );
 
-  const totalRevenue = bookings
-    .filter((booking) => booking.status === "completed")
-    .reduce((total, booking) => total + Number(booking.fare || 0), 0);
+  const cancelledBookings = bookings.filter(
+    (booking) => booking.status === "cancelled",
+  );
+
+  const pendingBookings = bookings.filter(
+    (booking) => booking.status === "pending",
+  );
+
+  const ongoingBookings = bookings.filter(
+    (booking) => booking.status === "ongoing",
+  );
+
+  const totalRevenue = completedBookings.reduce(
+    (total, booking) => total + Number(booking.fare || 0),
+    0,
+  );
 
   return (
     <div className="space-y-5">
-      <div className="space-y-1">
-        <h3 className="text-lg font-medium tracking-tight">Bookings History</h3>
+      <div>
+        <h3 className="text-sm font-semibold">Booking History</h3>
 
         <p className="text-xs text-muted-foreground">
-          View driver's past trips and booking records.
+          View all bookings associated with this driver.
         </p>
       </div>
 
-      {/* STATISTICS */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Card>
-          <CardContent className="p-4 space-y-1">
-            <p className="text-xs text-muted-foreground">Completed Bookings</p>
+      {/* BOOKING SUMMARY */}
 
-            <p className="text-xl font-semibold">{completedBookings}</p>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-muted-foreground">Total Bookings</p>
+
+              <CalendarCheck className="size-4 text-muted-foreground" />
+            </div>
+
+            <p className="mt-2 text-2xl font-semibold">{bookings.length}</p>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-4 space-y-1">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">Completed</p>
+
+            <p className="mt-2 text-2xl font-semibold">
+              {completedBookings.length}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">Cancelled</p>
+
+            <p className="mt-2 text-2xl font-semibold">
+              {cancelledBookings.length}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">Total Revenue</p>
 
-            <p className="text-xl font-semibold">
+            <p className="mt-2 text-xl font-semibold">
               {formatCurrency(totalRevenue)}
             </p>
           </CardContent>
         </Card>
       </div>
 
-      {/* BOOKING HISTORY */}
-      <div className="space-y-3">
-        {bookings.length === 0 ? (
-          <Card>
-            <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-              <CalendarCheck className="mb-3 size-8 text-muted-foreground" />
+      {/* BOOKING STATUS */}
 
-              <p className="font-medium">No bookings found</p>
+      <div className="flex flex-wrap gap-2">
+        <Badge variant="secondary">Pending: {pendingBookings.length}</Badge>
 
-              <p className="text-xs text-muted-foreground">
-                This driver has no booking history yet.
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          bookings.map((booking) => (
+        <Badge variant="secondary">Ongoing: {ongoingBookings.length}</Badge>
+
+        <Badge variant="secondary">Completed: {completedBookings.length}</Badge>
+
+        <Badge variant="secondary">Cancelled: {cancelledBookings.length}</Badge>
+      </div>
+
+      {/* BOOKING LIST */}
+
+      {bookings.length > 0 ? (
+        <div className="space-y-3">
+          {bookings.map((booking) => (
             <Card key={booking.id}>
-              <CardContent className="space-y-3 p-4">
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <CardContent className="space-y-4 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-medium">Booking #{booking.id}</p>
+                    <p className="text-sm font-semibold">
+                      Booking #{booking.id}
+                    </p>
 
                     <p className="text-xs text-muted-foreground">
                       {formatDateTime(booking.booked_at)}
@@ -820,60 +894,147 @@ function BookingsTab({ bookings = [] }) {
                 <Separator />
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <DetailItem
-                    label="Pickup Location"
-                    value={booking.pickup_address}
-                  />
+                  <div className="flex gap-3">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
+                      <MapPin className="size-4 text-muted-foreground" />
+                    </div>
 
-                  <DetailItem
-                    label="Destination"
-                    value={booking.destination_address}
-                  />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground">
+                        Pickup Location
+                      </p>
 
-                  <DetailItem
-                    label="Distance"
-                    value={`${booking.distance_km} km`}
-                  />
+                      <p className="text-sm font-medium">
+                        {booking.pickup_address}
+                      </p>
+                    </div>
+                  </div>
 
-                  <DetailItem
-                    label="Fare"
-                    value={formatCurrency(booking.fare)}
-                  />
+                  <div className="flex gap-3">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
+                      <MapPin className="size-4 text-muted-foreground" />
+                    </div>
 
-                  <DetailItem
-                    label="Completed At"
-                    value={
-                      booking.completed_at
-                        ? formatDateTime(booking.completed_at)
-                        : "Not completed"
-                    }
-                  />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground">
+                        Destination
+                      </p>
+
+                      <p className="text-sm font-medium">
+                        {booking.destination_address}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                  <div className="flex items-center gap-2">
+                    <PhilippinePeso className="size-4 text-muted-foreground" />
+
+                    <div>
+                      <p className="text-xs text-muted-foreground">Fare</p>
+
+                      <p className="text-sm font-semibold">
+                        {formatCurrency(booking.fare)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <MapPin className="size-4 text-muted-foreground" />
+
+                    <div>
+                      <p className="text-xs text-muted-foreground">Distance</p>
+
+                      <p className="text-sm font-semibold">
+                        {booking.distance_km} km
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Clock className="size-4 text-muted-foreground" />
+
+                    <div>
+                      <p className="text-xs text-muted-foreground">
+                        Completed At
+                      </p>
+
+                      <p className="text-sm font-semibold">
+                        {booking.completed_at
+                          ? formatDateTime(booking.completed_at)
+                          : "Not completed"}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </CardContent>
             </Card>
-          ))
-        )}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <Card>
+          <CardContent className="py-10 text-center">
+            <CalendarCheck className="mx-auto mb-3 size-8 text-muted-foreground" />
+
+            <p className="text-sm font-medium">No Bookings Found</p>
+
+            <p className="mt-1 text-xs text-muted-foreground">
+              This driver has no booking records.
+            </p>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
 
-// ----------------------------------------------------------------------
-// Main Page
-// ----------------------------------------------------------------------
+/* =========================================================
+   MAIN DRIVER DETAILS PAGE
+========================================================= */
 
 export default function DriversDetailPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const driver = location.state?.driver || sampleDriver;
+  // Driver information received from the previous page.
+  const receivedDriver = location.state?.driver;
 
-  const vehicles = driver.vehicles || [];
-  const bookings = driver.bookings || [];
+  /*
+   * IMPORTANT:
+   * Check array length instead of using ||.
+   *
+   * An empty array [] is truthy in JavaScript.
+   * Therefore, driver.vehicles || sampleDriver.vehicles
+   * will not use the sample data when vehicles is [].
+   */
+
+  const vehicles =
+    Array.isArray(receivedDriver?.vehicles) &&
+    receivedDriver.vehicles.length > 0
+      ? receivedDriver.vehicles
+      : sampleDriver.vehicles;
+
+  const bookings =
+    Array.isArray(receivedDriver?.bookings) &&
+    receivedDriver.bookings.length > 0
+      ? receivedDriver.bookings
+      : sampleDriver.bookings;
+
+  // Merge received driver information with sample defaults.
+  const driver = {
+    ...sampleDriver,
+    ...receivedDriver,
+    vehicles,
+    bookings,
+  };
 
   return (
     <div className="space-y-6">
-      {/* HEADER */}
+      {/* PAGE HEADER */}
+
       <div className="space-y-1">
         <h3 className="text-lg font-medium tracking-tight">Driver Details</h3>
 
@@ -883,6 +1044,7 @@ export default function DriversDetailPage() {
       </div>
 
       {/* TABS */}
+
       <Tabs defaultValue="profile" className="w-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList>
@@ -910,13 +1072,19 @@ export default function DriversDetailPage() {
 
         <Separator className="my-5" />
 
+        {/* PROFILE */}
+
         <TabsContent value="profile" className="mt-0">
           <ProfileTab key={driver.id} driver={driver} />
         </TabsContent>
 
+        {/* VEHICLES */}
+
         <TabsContent value="vehicle" className="mt-0">
           <VehicleTab vehicles={vehicles} />
         </TabsContent>
+
+        {/* BOOKINGS */}
 
         <TabsContent value="bookings" className="mt-0">
           <BookingsTab bookings={bookings} />
