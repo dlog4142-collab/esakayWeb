@@ -56,6 +56,8 @@ export default function PassengersPage() {
 
   const handleAddUser = () => {
     console.log("ADD USER CLICKED");
+
+    navigate(`/passengers/register`);
   };
 
   const handleEdit = (passenger) => {

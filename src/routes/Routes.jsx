@@ -4,13 +4,14 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import SignInPage from "../pages/SignInPage";
 import SignUpPage from "../pages/SignUpPage";
 import AnalyticsPage from "../pages/sidebars/AnalyticsPage";
-import UserListsPage from "../pages/sidebars/passengers/PassengersPage";
+import PassengersPage from "../pages/sidebars/passengers/PassengersPage";
 import DriverPage from "../pages/sidebars/drivers/DriversPage";
 import MapPage from "../pages/sidebars/MapPage";
 import NotFoundPage from "../pages/NotFoundPage";
 //import AuthenticationPage from "@/pages/sidebars/AuthenticationPage";
 import PassengerDetail from "@/pages/sidebars/passengers/PassengerDetail";
 import DriversDetailPage from "@/pages/sidebars/drivers/DriversDetailPage";
+import PassengerRegister from "@/pages/sidebars/passengers/PassengerRegister";
 
 const Routes = () => {
   return (
@@ -30,8 +31,9 @@ const Routes = () => {
           </Route>
           //passengers
           <Route path="passengers">
-            <Route index element={<UserListsPage />} />
+            <Route index element={<PassengersPage />} />
             <Route path="detail/:id" element={<PassengerDetail />} />
+            <Route path="register" element={<PassengerRegister />} />
           </Route>
           //map
           <Route path="map" element={<MapPage />} />

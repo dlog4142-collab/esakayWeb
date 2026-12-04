@@ -740,7 +740,7 @@ export default function PassengerDetail() {
           className="px-0 text-sm"
         >
           <ArrowLeft className="mr-2 size-4" />
-          Back to Passengers
+          Back
         </Button>
 
         <p className="text-sm text-muted-foreground">
