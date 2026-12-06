@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { useNavigate } from "react-router-dom";
 
@@ -16,22 +16,27 @@ import {
 } from "@/components/ui/table";
 
 import { TablePagination } from "@/components/table/TablePagination";
+import usePassengerStore from "@/api/passengerApi";
 
 export default function PassengersPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
-  const rowsPerPage = 10;
-  const isLoading = false;
-  const error = false;
+  const fetchPassengers = usePassengerStore((state) => state.fetchPassengers);
+  const isPassenger = usePassengerStore((state) => state.passengers);
 
-  const passengers = [];
+  useEffect(() => fetchPassengers, []);
+
+  const isLoading = usePassengerStore((state) => state.isLoading);
+  const isError = usePassengerStore((state) => state.error);
+
+  const rowsPerPage = 10;
 
   const allColumns = ["Name", "Email", "Phone", "Status"];
 
   // Search filtering
-  const filteredData = passengers.filter((item) =>
+  const filteredData = isPassenger.filter((item) =>
     [item.name, item.email, item.phone, item.status].some((value) =>
       String(value ?? "")
         .toLowerCase()
@@ -105,7 +110,7 @@ export default function PassengersPage() {
   }
 
   // Error State
-  if (error) {
+  if (isError) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-10">
         <p className="text-sm text-destructive">Failed to load passengers.</p>

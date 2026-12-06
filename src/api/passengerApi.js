@@ -5,7 +5,7 @@ import api from "@/api/config/client";
 const passengerApi = {
   getPassengers: async () => {
     const response = await api.get("/passengers");
-    return response.data;
+    return response;
   },
 
   registerPassenger: async (passengerData) => {
@@ -16,7 +16,6 @@ const passengerApi = {
 
   updatePassenger: async (id, passengerData) => {
     const response = await api.put(`/passenger/${id}`, passengerData);
-
     return response;
   },
 
@@ -39,7 +38,7 @@ const usePassengerStore = create((set) => ({
       const response = await passengerApi.getPassengers();
 
       set({
-        passengers: response.passengers ?? response,
+        passengers: response.data.passengers ?? response,
         isLoading: false,
       });
 

@@ -38,7 +38,7 @@ export default function PassengerRegister() {
     name: "",
     email: "",
     phone: "",
-    role: "",
+    role: "Passenger",
     status: "active",
     preferred_payment_method: "cash",
     emergency_contact_name: "",
