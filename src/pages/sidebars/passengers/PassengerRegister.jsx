@@ -23,25 +23,33 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import usePassengerStore from "@/api/passengerApi";
+
 export default function PassengerRegister() {
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
+  const registerPassenger = usePassengerStore(
+    (state) => state.registerPassenger,
+  );
+
+  const isLoading = usePassengerStore((state) => state.isLoading);
+
+  const initialFormData = {
     name: "",
     email: "",
     phone: "",
-    role: "passenger",
+    role: "",
     status: "active",
     preferred_payment_method: "cash",
-    loyalty_points: 0,
     emergency_contact_name: "",
     emergency_contact_phone: "",
     special_instructions: "",
     password: "",
     c_password: "",
-  });
+  };
 
-  // Handle input changes
+  const [formData, setFormData] = useState(initialFormData);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -51,7 +59,6 @@ export default function PassengerRegister() {
     }));
   };
 
-  // Handle payment method changes
   const handlePaymentChange = (value) => {
     setFormData((prev) => ({
       ...prev,
@@ -59,8 +66,7 @@ export default function PassengerRegister() {
     }));
   };
 
-  // Handle form submission
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.c_password) {
@@ -68,15 +74,38 @@ export default function PassengerRegister() {
       return;
     }
 
-    console.log("Passenger Registration:", formData);
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      password: formData.password,
+      c_password: formData.c_password,
+      preferred_payment_method: formData.preferred_payment_method,
+      emergency_contact_name: formData.emergency_contact_name,
+      emergency_contact_phone: formData.emergency_contact_phone,
+      special_instructions: formData.special_instructions,
+    };
 
-    toast.success("Passenger registration successful!");
+    try {
+      const response = await registerPassenger(payload);
 
-    // Replace with your Laravel API request.
-    navigate("/signIn");
+      toast.success(response.message || "Successfull");
+
+      setFormData({ ...initialFormData });
+    } catch (error) {
+      const errors = error.response?.data?.errors;
+
+      if (errors) {
+        const firstError = Object.values(errors).flat()[0];
+        toast.error(firstError);
+      } else {
+        toast.error(
+          error.response?.data?.message || "Failed to register passenger.",
+        );
+      }
+    }
   };
 
-  // Section Header
   const SectionHeader = ({ icon: Icon, title, description }) => (
     <div className="mb-4 flex items-center gap-2.5">
       <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
@@ -90,7 +119,6 @@ export default function PassengerRegister() {
     </div>
   );
 
-  // Information Section
   const Section = ({ children, icon, title, description }) => (
     <section className="flex h-full flex-col rounded-xl border p-3">
       <SectionHeader icon={icon} title={title} description={description} />
@@ -101,7 +129,6 @@ export default function PassengerRegister() {
 
   return (
     <div className="relative w-full px-4 md:px-0">
-      {/* Back Button */}
       <Button
         type="button"
         variant="ghost"
@@ -113,7 +140,6 @@ export default function PassengerRegister() {
         Back
       </Button>
 
-      {/* Page Header */}
       <div className="mb-4 space-y-1 pr-20">
         <h3 className="text-lg font-medium tracking-tight">
           Passenger Registration
@@ -126,12 +152,7 @@ export default function PassengerRegister() {
 
       <form onSubmit={handleSubmit}>
         <FieldSet className="space-y-3">
-          {/* TWO-COLUMN CATEGORY GRID */}
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {/* ================================= */}
-            {/* PERSONAL INFORMATION */}
-            {/* ================================= */}
-
             <Section
               icon={UserRound}
               title="Personal Information"
@@ -181,10 +202,6 @@ export default function PassengerRegister() {
               </div>
             </Section>
 
-            {/* ================================= */}
-            {/* ACCOUNT INFORMATION */}
-            {/* ================================= */}
-
             <Section
               icon={ShieldCheck}
               title="Account Information"
@@ -221,17 +238,12 @@ export default function PassengerRegister() {
 
                     <SelectContent>
                       <SelectItem value="cash">Cash</SelectItem>
-
                       <SelectItem value="gcash">GCash</SelectItem>
                     </SelectContent>
                   </Select>
                 </Field>
               </div>
             </Section>
-
-            {/* ================================= */}
-            {/* EMERGENCY INFORMATION */}
-            {/* ================================= */}
 
             <Section
               icon={Phone}
@@ -285,10 +297,6 @@ export default function PassengerRegister() {
               </div>
             </Section>
 
-            {/* ================================= */}
-            {/* SECURITY INFORMATION */}
-            {/* ================================= */}
-
             <Section
               icon={LockKeyhole}
               title="Security Information"
@@ -326,9 +334,10 @@ export default function PassengerRegister() {
             </Section>
           </div>
 
-          {/* FORM ACTIONS */}
           <div className="flex justify-end pt-1">
-            <Button type="submit">Register</Button>
+            <Button type="submit" disabled={isLoading}>
+              {isLoading ? "Registering..." : "Register Passenger"}
+            </Button>
           </div>
         </FieldSet>
       </form>

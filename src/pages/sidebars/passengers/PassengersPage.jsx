@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/table";
 
 import { TablePagination } from "@/components/table/TablePagination";
-import { passengerApi } from "../../../api/pages/passenger/passengerApi";
 
 export default function PassengersPage() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -24,13 +23,10 @@ export default function PassengersPage() {
   const navigate = useNavigate();
 
   const rowsPerPage = 10;
+  const isLoading = false;
+  const error = false;
 
-  const {
-    data: passengers = [],
-    error,
-    isLoading,
-    mutate,
-  } = useSWR("/passengers", passengerApi.getPassengers);
+  const passengers = [];
 
   const allColumns = ["Name", "Email", "Phone", "Status"];
 
