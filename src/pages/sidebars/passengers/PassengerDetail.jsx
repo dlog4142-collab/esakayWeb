@@ -493,7 +493,7 @@ function PassengerProfile({ passenger }) {
             </Button>
 
             <Button type="submit" size="sm">
-              Update Passenger
+              Update
             </Button>
           </div>
         </form>

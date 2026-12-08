@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import useSWR from "swr";
 import { useNavigate } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
@@ -14,19 +13,19 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { toast } from "sonner";
 
 import { TablePagination } from "@/components/table/TablePagination";
-import usePassengerStore from "@/api/passengerApi";
+import usePassengerStore from "@/store/passengerStore";
 
 export default function PassengersPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
-  const fetchPassengers = usePassengerStore((state) => state.fetchPassengers);
-  const isPassenger = usePassengerStore((state) => state.passengers);
+  const passengerStore = usePassengerStore();
 
-  useEffect(() => fetchPassengers, []);
+  useEffect(() => passengerStore.fetchPassengers, []);
 
   const isLoading = usePassengerStore((state) => state.isLoading);
   const isError = usePassengerStore((state) => state.error);
@@ -36,7 +35,7 @@ export default function PassengersPage() {
   const allColumns = ["Name", "Email", "Phone", "Status"];
 
   // Search filtering
-  const filteredData = isPassenger.filter((item) =>
+  const filteredData = passengerStore.passengers.filter((item) =>
     [item.name, item.email, item.phone, item.status].some((value) =>
       String(value ?? "")
         .toLowerCase()
@@ -65,25 +64,34 @@ export default function PassengersPage() {
     console.log("EDIT PASSENGER:", passenger);
   };
 
-  const handleDeactivate = (passenger) => {
-    console.log("DEACTIVATE PASSENGER:", passenger);
+  const handleSuspend = async (passenger) => {
+    const payload = {
+      status: passenger.status === "suspended" ? "active" : "suspended",
+    };
+
+    try {
+      const response = await passengerStore.updatePassengerStatus(
+        passenger.id,
+        payload,
+      );
+
+      toast.success(response.message || "Successfully updated.");
+    } catch (error) {
+      const errors = error.response?.errors;
+
+      if (errors) {
+        const firstError = Object.values(errors).flat()[0];
+        toast.error(firstError);
+      } else {
+        toast.error(error.response?.message || "Failed to update.");
+      }
+    }
   };
 
-  const [viewOpen, setViewOpen] = useState(false);
-  const [selectedPassenger, setSelectedPassenger] = useState(null);
-
   const handleView = (passenger) => {
-    // for the view it will show a tabs
-    // tabs are Profile, Bookings
-    // Bookings if Posible View in the map
-    console.log("VIEW PASSENGER:", passenger);
-
     navigate(`/passengers/detail/${passenger.id}`, {
       state: { passenger },
     });
-
-    setSelectedPassenger(passenger);
-    setViewOpen(true);
   };
 
   function StatusBadge({ status }) {
@@ -115,7 +123,10 @@ export default function PassengersPage() {
       <div className="flex flex-col items-center justify-center gap-3 py-10">
         <p className="text-sm text-destructive">Failed to load passengers.</p>
 
-        <Button variant="outline" onClick={() => mutate()}>
+        <Button
+          variant="outline"
+          onClick={() => passengerStore.fetchPassengers()}
+        >
           Try Again
         </Button>
       </div>
@@ -161,7 +172,10 @@ export default function PassengersPage() {
               currentData.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">
-                    {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
+                    {item.name.charAt(0).toUpperCase() +
+                      item.name.slice(1) +
+                      " - " +
+                      item.id}
                   </TableCell>
 
                   <TableCell>
@@ -205,7 +219,7 @@ export default function PassengersPage() {
                         size="icon"
                         className="size-8 text-destructive hover:text-destructive"
                         title="Deactivate passenger"
-                        onClick={() => handleDeactivate(item)}
+                        onClick={() => handleSuspend(item)}
                       >
                         <UserRoundX className="size-4" />
                         <span className="sr-only">Deactivate</span>

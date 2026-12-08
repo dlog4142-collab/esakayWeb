@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import usePassengerStore from "@/api/passengerApi";
+import usePassengerStore from "@/store/passengerStore";
 
 export default function PassengerRegister() {
   const navigate = useNavigate();

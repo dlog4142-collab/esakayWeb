@@ -1,32 +1,8 @@
+import passengerApi from "@/api/sidebars/passengerApi";
 import { create } from "zustand";
-import api from "@/api/config/client";
-
-// API functions
-const passengerApi = {
-  getPassengers: async () => {
-    const response = await api.get("/passengers");
-    return response;
-  },
-
-  registerPassenger: async (passengerData) => {
-    const response = await api.post("/passenger/register", passengerData);
-
-    return response;
-  },
-
-  updatePassenger: async (id, passengerData) => {
-    const response = await api.put(`/passenger/${id}`, passengerData);
-    return response;
-  },
-
-  deletePassenger: async (id) => {
-    const response = await api.delete(`/passenger/${id}`);
-    return response;
-  },
-};
 
 // Zustand store
-const usePassengerStore = create((set) => ({
+const usePassengerStore = create((set, get) => ({
   passengers: [],
   isLoading: false,
   error: null,
@@ -59,6 +35,8 @@ const usePassengerStore = create((set) => ({
     try {
       const response = await passengerApi.registerPassenger(passengerData);
 
+      // await get().fetchPassengers();
+
       set({ isLoading: false });
 
       return response;
@@ -77,6 +55,40 @@ const usePassengerStore = create((set) => ({
 
     try {
       const response = await passengerApi.updatePassenger(id, passengerData);
+
+      // await get().fetchPassengers();
+      set({ isLoading: false });
+
+      return response;
+    } catch (error) {
+      set({
+        error: error.response?.message || error.message,
+        isLoading: false,
+      });
+
+      throw error;
+    }
+  },
+
+  updatePassengerStatus: async (id, passengerData) => {
+    set({ isLoading: true, error: null });
+
+    try {
+      const response = await passengerApi.updatePassengerStatus(
+        id,
+        passengerData,
+      );
+
+      set((state) => ({
+        passengers: state.passengers.map((passenger) =>
+          passenger.id === id
+            ? { ...passenger, status: passengerData.status }
+            : passenger,
+        ),
+        isLoading: false,
+      }));
+
+      //await get().fetchPassengers();
 
       set({ isLoading: false });
 
@@ -101,6 +113,8 @@ const usePassengerStore = create((set) => ({
         passengers: state.passengers.filter((passenger) => passenger.id !== id),
         isLoading: false,
       }));
+
+      // await get().fetchPassengers();
 
       return response;
     } catch (error) {
