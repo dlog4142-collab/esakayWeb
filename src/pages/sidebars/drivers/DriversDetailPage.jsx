@@ -9,7 +9,6 @@ import {
   ChevronDown,
   UserRound,
   MapPin,
-  CalendarDays,
   PhilippinePeso,
   Clock,
   Phone,

@@ -32,7 +32,14 @@ export default function PassengersPage() {
 
   const rowsPerPage = 10;
 
-  const allColumns = ["Name", "Email", "Phone", "Status"];
+  const allColumns = [
+    "Name",
+    "Email",
+    "Phone",
+    "Verification",
+    "Availability",
+    "Status",
+  ];
 
   // Search filtering
   const filteredData = passengerStore.passengers.filter((item) =>
@@ -99,6 +106,12 @@ export default function PassengersPage() {
       active: "outline",
       inactive: "secondary",
       suspended: "destructive",
+      verified: "default",
+      pending: "secondary",
+      rejected: "destructive",
+      online: "default",
+      offline: "secondary",
+      busy: "ghost",
     };
 
     return (
@@ -183,6 +196,13 @@ export default function PassengersPage() {
                   </TableCell>
 
                   <TableCell>{item.phone}</TableCell>
+                  <TableCell>
+                    <StatusBadge status={item.verification_status} />
+                  </TableCell>
+
+                  <TableCell>
+                    <StatusBadge status={item.availability_status} />
+                  </TableCell>
 
                   <TableCell>
                     <StatusBadge status={item.status} />

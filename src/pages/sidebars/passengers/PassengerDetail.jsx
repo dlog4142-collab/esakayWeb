@@ -14,13 +14,20 @@ import {
 } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 import {
   Card,
@@ -30,27 +37,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-/* =========================================================
-   SAMPLE PASSENGER DATA
-========================================================= */
-
 const samplePassenger = {
   id: 1,
   name: "Juan Dela Cruz",
   email: "juan.delacruz@example.com",
   phone: "09123456789",
-  role: "passenger",
   status: "active",
-  preferred_payment_method: "GCash",
+  preferred_payment_method: "gcash",
   loyalty_points: 150,
   emergency_contact_name: "Maria Dela Cruz",
   emergency_contact_phone: "09987654321",
   special_instructions: "Please call before arriving.",
 };
-
-/* =========================================================
-   SAMPLE BOOKING DATA
-========================================================= */
 
 const sampleBookings = [
   {
@@ -84,10 +82,6 @@ const sampleBookings = [
     status: "cancelled",
   },
 ];
-
-/* =========================================================
-   HELPER FUNCTIONS
-========================================================= */
 
 const formatLabel = (value) => {
   if (!value) return "N/A";
@@ -134,10 +128,6 @@ function StatusBadge({ status }) {
   );
 }
 
-/* =========================================================
-   REUSABLE INPUT
-========================================================= */
-
 function DetailInput({ label, name, value, onChange, type = "text" }) {
   return (
     <div className="space-y-2">
@@ -157,35 +147,44 @@ function DetailInput({ label, name, value, onChange, type = "text" }) {
   );
 }
 
-/* =========================================================
-   DETAIL ITEM
-========================================================= */
-
-function DetailItem({ label, value }) {
+function DetailSelect({ label, name, value, onChange, options }) {
   return (
-    <div className="space-y-1">
-      <p className="text-xs text-muted-foreground">{label}</p>
+    <div className="space-y-2 ">
+      <Label htmlFor={name} className="text-xs font-normal">
+        {label}
+      </Label>
 
-      <p className="break-words text-sm font-medium">{value || "N/A"}</p>
+      <Select value={value} onValueChange={(value) => onChange(name, value)}>
+        <SelectTrigger id={name} className="h-9 text-xs w-full">
+          <SelectValue placeholder={`Select ${label}`} />
+        </SelectTrigger>
+
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }
-
-/* =========================================================
-   PASSENGER PROFILE
-========================================================= */
 
 function PassengerProfile({ passenger }) {
   const getInitialFormData = () => ({
     name: passenger.name || "",
     email: passenger.email || "",
     phone: passenger.phone || "",
-    role: passenger.role || "passenger",
     status: passenger.status || "active",
-    preferred_payment_method: passenger.preferred_payment_method || "",
+    preferred_payment_method:
+      passenger.preferred_payment_method?.toLowerCase() || "cash",
     loyalty_points: passenger.loyalty_points ?? 0,
     emergency_contact_name: passenger.emergency_contact_name || "",
+    availability_status: passenger.availability_status || "",
+    verification_status: passenger.verification_status || "",
     emergency_contact_phone: passenger.emergency_contact_phone || "",
+
     special_instructions: passenger.special_instructions || "",
   });
 
@@ -204,7 +203,14 @@ function PassengerProfile({ passenger }) {
 
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "loyalty_points" ? value : value,
+      [name]: value,
+    }));
+  };
+
+  const handleSelectChange = (name, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
     }));
   };
 
@@ -218,8 +224,6 @@ function PassengerProfile({ passenger }) {
     };
 
     console.log("UPDATED PASSENGER:", updatedPassenger);
-
-    // Connect your Laravel API update request here.
   };
 
   const handleReset = () => {
@@ -228,11 +232,9 @@ function PassengerProfile({ passenger }) {
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      {/* LEFT PROFILE SIDEBAR */}
       <div className="lg:col-span-3">
         <Card>
           <CardContent className="space-y-5 p-5">
-            {/* AVATAR */}
             <div className="flex flex-col items-center space-y-3 text-center">
               <div className="flex size-20 items-center justify-center rounded-full border-2 border-dashed border-primary bg-muted">
                 <span className="text-2xl font-semibold text-primary">
@@ -249,16 +251,10 @@ function PassengerProfile({ passenger }) {
                   {formData.email || "No email"}
                 </p>
               </div>
-
-              <Badge
-                variant="secondary"
-                className="text-xs font-normal capitalize"
-              >
-                {formatLabel(formData.role)}
-              </Badge>
             </div>
+
             <Separator />
-            {/* STATISTICS */}
+
             <div className="grid grid-cols-2 divide-x">
               <div className="space-y-1 px-2 text-center">
                 <p className="text-lg font-semibold">
@@ -276,12 +272,12 @@ function PassengerProfile({ passenger }) {
                 <p className="text-xs text-muted-foreground">Account Status</p>
               </div>
             </div>
+
             <Separator />
-            {/* PROFILE SUMMARY */}
+
             <div className="space-y-3">
               <div className="flex items-center gap-3 rounded-md bg-primary/10 px-3 py-2.5 text-primary">
                 <UserRound className="size-4" />
-
                 <span className="text-xs font-medium">Passenger Profile</span>
               </div>
 
@@ -294,7 +290,7 @@ function PassengerProfile({ passenger }) {
                   </p>
 
                   <p className="truncate text-xs font-medium">
-                    {formData.preferred_payment_method || "Not specified"}
+                    {formatLabel(formData.preferred_payment_method)}
                   </p>
                 </div>
               </div>
@@ -312,17 +308,43 @@ function PassengerProfile({ passenger }) {
                   </p>
                 </div>
               </div>
+
+              {/* AVAILABILITY STATUS */}
+              <div className="flex items-center gap-3 rounded-md bg-muted px-3 py-2.5">
+                <UserRound className="size-4 shrink-0 text-muted-foreground" />
+
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">
+                    Availability Status
+                  </p>
+
+                  <p className="truncate text-xs font-medium">
+                    {formatLabel(formData.availability_status)}
+                  </p>
+                </div>
+              </div>
+
+              {/* verification STATUS */}
+              <div className="flex items-center gap-3 rounded-md bg-muted px-3 py-2.5">
+                <UserRound className="size-4 shrink-0 text-muted-foreground" />
+
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">
+                    Verification Status
+                  </p>
+
+                  <p className="truncate text-xs font-medium">
+                    {formatLabel(formData.verification_status)}
+                  </p>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* RIGHT INFORMATION PANEL */}
-
       <div className="lg:col-span-9">
         <form onSubmit={handleUpdate} className="space-y-5">
-          {/* PERSONAL INFORMATION */}
-
           <Card>
             <CardHeader>
               <div className="flex items-center gap-3">
@@ -369,8 +391,6 @@ function PassengerProfile({ passenger }) {
             </CardContent>
           </Card>
 
-          {/* ACCOUNT INFORMATION */}
-
           <Card>
             <CardHeader>
               <div className="flex items-center gap-3">
@@ -389,26 +409,28 @@ function PassengerProfile({ passenger }) {
             </CardHeader>
 
             <CardContent>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <DetailInput
-                  label="Role"
-                  name="role"
-                  value={formData.role}
-                  onChange={handleChange}
-                />
-
-                <DetailInput
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 ">
+                <DetailSelect
                   label="Account Status"
                   name="status"
                   value={formData.status}
-                  onChange={handleChange}
+                  onChange={handleSelectChange}
+                  options={[
+                    { label: "Active", value: "Active" },
+                    { label: "Inactive", value: "Inactive" },
+                    { label: "Suspended", value: "Suspended" },
+                  ]}
                 />
 
-                <DetailInput
+                <DetailSelect
                   label="Preferred Payment Method"
                   name="preferred_payment_method"
                   value={formData.preferred_payment_method}
-                  onChange={handleChange}
+                  onChange={handleSelectChange}
+                  options={[
+                    { label: "Cash", value: "Cash" },
+                    { label: "GCash", value: "Gcash" },
+                  ]}
                 />
 
                 <DetailInput
@@ -421,8 +443,6 @@ function PassengerProfile({ passenger }) {
               </div>
             </CardContent>
           </Card>
-
-          {/* EMERGENCY INFORMATION */}
 
           <Card>
             <CardHeader>
@@ -480,8 +500,6 @@ function PassengerProfile({ passenger }) {
             </CardContent>
           </Card>
 
-          {/* UPDATE BUTTONS */}
-
           <div className="flex justify-end gap-2">
             <Button
               type="button"
@@ -501,10 +519,6 @@ function PassengerProfile({ passenger }) {
     </div>
   );
 }
-
-/* =========================================================
-   PASSENGER BOOKING HISTORY
-========================================================= */
 
 function PassengerBooking({ bookings = [] }) {
   const completedBookings = bookings.filter(
@@ -526,8 +540,6 @@ function PassengerBooking({ bookings = [] }) {
 
   return (
     <div className="space-y-5">
-      {/* HEADER */}
-
       <div>
         <h3 className="text-sm font-semibold">Booking History</h3>
 
@@ -535,8 +547,6 @@ function PassengerBooking({ bookings = [] }) {
           View passenger's past rides, deliveries, and trip receipts.
         </p>
       </div>
-
-      {/* BOOKING STATISTICS */}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card>
@@ -582,8 +592,6 @@ function PassengerBooking({ bookings = [] }) {
         </Card>
       </div>
 
-      {/* BOOKING STATUS */}
-
       <div className="flex flex-wrap gap-2">
         <Badge variant="secondary">Pending: {pendingBookings.length}</Badge>
 
@@ -592,15 +600,11 @@ function PassengerBooking({ bookings = [] }) {
         <Badge variant="secondary">Cancelled: {cancelledBookings.length}</Badge>
       </div>
 
-      {/* BOOKING LIST */}
-
       {bookings.length > 0 ? (
         <div className="space-y-3">
           {bookings.map((booking) => (
             <Card key={booking.id}>
               <CardContent className="space-y-4 p-4">
-                {/* BOOKING HEADER */}
-
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-sm font-semibold">
@@ -617,8 +621,6 @@ function PassengerBooking({ bookings = [] }) {
                 </div>
 
                 <Separator />
-
-                {/* PICKUP AND DROPOFF */}
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex gap-3">
@@ -655,8 +657,6 @@ function PassengerBooking({ bookings = [] }) {
                 </div>
 
                 <Separator />
-
-                {/* BOOKING DETAILS */}
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <div className="flex items-center gap-2">
@@ -720,10 +720,6 @@ function PassengerBooking({ bookings = [] }) {
   );
 }
 
-/* =========================================================
-   MAIN PASSENGER DETAIL PAGE
-========================================================= */
-
 export default function PassengerDetail() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -751,14 +747,11 @@ export default function PassengerDetail() {
     );
   }
 
-  // Merge sample defaults with received passenger information.
   const passenger = {
     ...samplePassenger,
     ...receivedPassenger,
   };
 
-  // Use received bookings when available.
-  // Otherwise, display the sample bookings.
   const bookings =
     Array.isArray(receivedPassenger.bookings) &&
     receivedPassenger.bookings.length > 0
@@ -767,8 +760,6 @@ export default function PassengerDetail() {
 
   return (
     <div className="space-y-6">
-      {/* PAGE HEADER */}
-
       <div className="space-y-1">
         <h3 className="text-lg font-medium tracking-tight">
           Passenger Details
@@ -778,8 +769,6 @@ export default function PassengerDetail() {
           View and manage passenger information and booking history.
         </p>
       </div>
-
-      {/* PASSENGER TABS */}
 
       <Tabs defaultValue="profile" className="w-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -804,13 +793,9 @@ export default function PassengerDetail() {
 
         <Separator className="my-5" />
 
-        {/* PROFILE TAB */}
-
         <TabsContent value="profile" className="mt-0">
           <PassengerProfile key={passenger.id} passenger={passenger} />
         </TabsContent>
-
-        {/* BOOKINGS TAB */}
 
         <TabsContent value="booking" className="mt-0">
           <PassengerBooking bookings={bookings} />
