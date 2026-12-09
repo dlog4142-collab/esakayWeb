@@ -56,6 +56,8 @@ const usePassengerStore = create((set, get) => ({
     try {
       const response = await passengerApi.updatePassenger(id, passengerData);
 
+      console.log("DEBUGPRINT[36]: passengerStore.js:57: response=", response);
+
       // await get().fetchPassengers();
       set({ isLoading: false });
 

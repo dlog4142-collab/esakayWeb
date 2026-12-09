@@ -36,6 +36,7 @@ export default function PassengersPage() {
     "Name",
     "Email",
     "Phone",
+    "Localty Pts",
     "Verification",
     "Availability",
     "Status",
@@ -185,10 +186,7 @@ export default function PassengersPage() {
               currentData.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">
-                    {item.name.charAt(0).toUpperCase() +
-                      item.name.slice(1) +
-                      " - " +
-                      item.id}
+                    {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
                   </TableCell>
 
                   <TableCell>
@@ -196,6 +194,7 @@ export default function PassengersPage() {
                   </TableCell>
 
                   <TableCell>{item.phone}</TableCell>
+                  <TableCell>{item.loyalty_points}</TableCell>
                   <TableCell>
                     <StatusBadge status={item.verification_status} />
                   </TableCell>

@@ -13,6 +13,7 @@ const passengerApi = {
 
   updatePassenger: async (id, passengerData) => {
     const response = await api.put(`/passenger/${id}`, passengerData);
+    console.log("DEBUGPRINT[38]: passengerApi.js:15: response=", response);
     return response;
   },
 

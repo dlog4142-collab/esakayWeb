@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import usePassengerStore from "@/store/passengerStore";
 
 import {
   Select,
@@ -36,6 +37,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { toast } from "sonner";
 
 const samplePassenger = {
   id: 1,
@@ -172,6 +174,8 @@ function DetailSelect({ label, name, value, onChange, options }) {
 }
 
 function PassengerProfile({ passenger }) {
+  const passengerStore = usePassengerStore();
+
   const getInitialFormData = () => ({
     name: passenger.name || "",
     email: passenger.email || "",
@@ -214,7 +218,7 @@ function PassengerProfile({ passenger }) {
     }));
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
 
     const updatedPassenger = {
@@ -222,6 +226,24 @@ function PassengerProfile({ passenger }) {
       ...formData,
       loyalty_points: Number(formData.loyalty_points) || 0,
     };
+
+    try {
+      const response = await passengerStore.updatePassenger(
+        passenger.id,
+        updatedPassenger,
+      );
+
+      toast.success(response.message || "Updated.");
+    } catch (error) {
+      const errors = error.response?.errors;
+
+      if (errors) {
+        const firstError = Object.values(errors).flat()[0];
+        toast.error(firstError);
+      } else {
+        toast.error(error.response?.message || "Failed to update.");
+      }
+    }
 
     console.log("UPDATED PASSENGER:", updatedPassenger);
   };
@@ -409,16 +431,16 @@ function PassengerProfile({ passenger }) {
             </CardHeader>
 
             <CardContent>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 ">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <DetailSelect
                   label="Account Status"
                   name="status"
                   value={formData.status}
                   onChange={handleSelectChange}
                   options={[
-                    { label: "Active", value: "Active" },
-                    { label: "Inactive", value: "Inactive" },
-                    { label: "Suspended", value: "Suspended" },
+                    { label: "Active", value: "active" },
+                    { label: "Inactive", value: "inactive" },
+                    { label: "Suspended", value: "suspended" },
                   ]}
                 />
 
@@ -428,8 +450,32 @@ function PassengerProfile({ passenger }) {
                   value={formData.preferred_payment_method}
                   onChange={handleSelectChange}
                   options={[
-                    { label: "Cash", value: "Cash" },
-                    { label: "GCash", value: "Gcash" },
+                    { label: "Cash", value: "cash" },
+                    { label: "GCash", value: "gcash" },
+                  ]}
+                />
+
+                <DetailSelect
+                  label="Verification Status"
+                  name="verification_status"
+                  value={formData.verification_status}
+                  onChange={handleSelectChange}
+                  options={[
+                    { label: "Pending", value: "pending" },
+                    { label: "Verified", value: "verified" },
+                    { label: "Rejected", value: "rejected" },
+                  ]}
+                />
+
+                <DetailSelect
+                  label="Availability Status"
+                  name="availability_status"
+                  value={formData.availability_status}
+                  onChange={handleSelectChange}
+                  options={[
+                    { label: "Offline", value: "offline" },
+                    { label: "Online", value: "online" },
+                    { label: "Busy", value: "busy" },
                   ]}
                 />
 
