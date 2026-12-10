@@ -248,6 +248,7 @@ export default function DriversPage() {
 
   // Actions
   const handleAddDriver = () => {
+    navigate(`/drivers/register/`);
     console.log("ADD DRIVER CLICKED");
   };
 
