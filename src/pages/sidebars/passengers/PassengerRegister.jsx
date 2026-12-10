@@ -25,6 +25,40 @@ import {
 
 import usePassengerStore from "@/store/passengerStore";
 
+const initialFormData = {
+  name: "",
+  email: "",
+  phone: "",
+  role: "Passenger",
+  status: "active",
+  preferred_payment_method: "cash",
+  emergency_contact_name: "",
+  emergency_contact_phone: "",
+  special_instructions: "",
+  password: "",
+  c_password: "",
+};
+
+const SectionHeader = ({ icon: Icon, title, description }) => (
+  <div className="mb-4 flex items-center gap-2.5">
+    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
+      <Icon className="size-4 text-muted-foreground" />
+    </div>
+
+    <div className="min-w-0 space-y-0.5">
+      <h3 className="text-sm font-semibold">{title}</h3>
+      <p className="text-xs text-muted-foreground">{description}</p>
+    </div>
+  </div>
+);
+
+const Section = ({ children, icon, title, description }) => (
+  <section className="flex h-full flex-col rounded-xl border p-3">
+    <SectionHeader icon={icon} title={title} description={description} />
+    {children}
+  </section>
+);
+
 export default function PassengerRegister() {
   const navigate = useNavigate();
 
@@ -33,20 +67,6 @@ export default function PassengerRegister() {
   );
 
   const isLoading = usePassengerStore((state) => state.isLoading);
-
-  const initialFormData = {
-    name: "",
-    email: "",
-    phone: "",
-    role: "Passenger",
-    status: "active",
-    preferred_payment_method: "cash",
-    emergency_contact_name: "",
-    emergency_contact_phone: "",
-    special_instructions: "",
-    password: "",
-    c_password: "",
-  };
 
   const [formData, setFormData] = useState(initialFormData);
 
@@ -89,7 +109,7 @@ export default function PassengerRegister() {
     try {
       const response = await registerPassenger(payload);
 
-      toast.success(response.message || "Successfull");
+      toast.success(response.message || "Successfully registered.");
 
       setFormData({ ...initialFormData });
     } catch (error) {
@@ -105,27 +125,6 @@ export default function PassengerRegister() {
       }
     }
   };
-
-  const SectionHeader = ({ icon: Icon, title, description }) => (
-    <div className="mb-4 flex items-center gap-2.5">
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
-        <Icon className="size-4 text-muted-foreground" />
-      </div>
-
-      <div className="min-w-0 space-y-0.5">
-        <h3 className="text-sm font-semibold">{title}</h3>
-        <p className="text-xs text-muted-foreground">{description}</p>
-      </div>
-    </div>
-  );
-
-  const Section = ({ children, icon, title, description }) => (
-    <section className="flex h-full flex-col rounded-xl border p-3">
-      <SectionHeader icon={icon} title={title} description={description} />
-
-      {children}
-    </section>
-  );
 
   return (
     <div className="relative w-full px-4 md:px-0">
@@ -161,7 +160,6 @@ export default function PassengerRegister() {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="name">Full Name</FieldLabel>
-
                   <Input
                     id="name"
                     name="name"
@@ -174,7 +172,6 @@ export default function PassengerRegister() {
 
                 <Field>
                   <FieldLabel htmlFor="email">Email Address</FieldLabel>
-
                   <Input
                     id="email"
                     name="email"
@@ -188,7 +185,6 @@ export default function PassengerRegister() {
 
                 <Field className="sm:col-span-2">
                   <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
-
                   <Input
                     id="phone"
                     name="phone"
@@ -210,13 +206,11 @@ export default function PassengerRegister() {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="role">Role</FieldLabel>
-
                   <Input id="role" value={formData.role} disabled />
                 </Field>
 
                 <Field>
                   <FieldLabel htmlFor="status">Account Status</FieldLabel>
-
                   <Input id="status" value={formData.status} disabled />
                 </Field>
 
@@ -302,10 +296,9 @@ export default function PassengerRegister() {
               title="Security Information"
               description="Create a secure password for your passenger account."
             >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-1">
+              <div className="grid grid-cols-1 gap-5">
                 <Field>
                   <FieldLabel htmlFor="password">Password</FieldLabel>
-
                   <Input
                     id="password"
                     name="password"
